@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Time-of-Use Rates and Demand Charges: How Your Electric Bill Really Works for Miners — Faith Mining</title>
+  <meta name="description" content="Your electricity price is not one number. Time-of-use windows and demand charges can double what a miner costs — or cut it. The math on real plans, with December 2026 numbers.">
+  <link rel="canonical" href="https://www.faithmining.net/blog/time-of-use-rates-mining">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4198818748800027" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #0C0C0F; --bg-surface: #141418; --bg-elevated: #1C1C23;
+      --border: rgba(255,255,255,0.06); --border-orange: rgba(247,147,26,0.35);
+      --text: #EDEDF0; --text-secondary: #9292A0; --text-muted: #4A4A5A;
+      --orange: #F7931A; --orange-light: #FFA733; --orange-glow: rgba(247,147,26,0.10);
+      --font: 'Inter', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --radius: 10px; --radius-lg: 14px; --transition: 150ms ease;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    a { color: var(--orange); text-decoration: none; }
+    a:hover { color: var(--orange-light); }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    .prose { max-width: 720px; margin: 0 auto; }
+
+    .site-header { position: sticky; top: 0; z-index: 100; background: rgba(12,12,15,0.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .header-inner { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1rem; color: var(--text); }
+    .logo:hover { color: var(--text); }
+    .logo-mark { width: 30px; height: 30px; background: var(--orange); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #000; font-weight: 800; font-size: 0.9rem; flex-shrink: 0; }
+    .nav-link { font-size: 0.85rem; font-weight: 500; color: var(--text-secondary); transition: color var(--transition); }
+    .nav-link:hover { color: var(--text); }
+
+    .article-hero { padding: 64px 0 48px; text-align: center; position: relative; }
+    .article-hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 900px; height: 400px;
+      background: radial-gradient(ellipse at center top, rgba(247,147,26,0.15) 0%, rgba(247,147,26,0.05) 45%, transparent 70%);
+      pointer-events: none;
+    }
+    .article-eyebrow { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--orange); background: var(--orange-glow); border: 1px solid var(--border-orange); padding: 4px 14px; border-radius: 100px; margin-bottom: 20px; }
+    .article-hero h1 { font-size: clamp(1.8rem, 4.5vw, 2.8rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 20px; max-width: 780px; margin-left: auto; margin-right: auto; }
+    .article-meta { display: flex; align-items: center; justify-content: center; gap: 20px; font-size: 0.82rem; color: var(--text-muted); flex-wrap: wrap; }
+
+    .article-body { padding: 0 0 80px; }
+    .prose h2 { font-size: 1.5rem; font-weight: 700; color: var(--text); letter-spacing: -0.02em; margin: 48px 0 16px; line-height: 1.3; }
+    .prose h3 { font-size: 1.1rem; font-weight: 600; color: var(--text); margin: 32px 0 12px; }
+    .prose p { font-size: 1rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 20px; }
+    .prose p strong { color: var(--text); font-weight: 600; }
+    .prose ul, .prose ol { padding-left: 24px; margin-bottom: 20px; }
+    .prose li { font-size: 1rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 8px; }
+    .prose li strong { color: var(--text); }
+
+    .callout-box { background: var(--bg-surface); border-left: 3px solid var(--orange); border-radius: 0 var(--radius) var(--radius) 0; padding: 20px 24px; margin: 32px 0; }
+    .callout-box p { margin: 0; font-size: 0.95rem; }
+
+    .comparison-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 32px 0; }
+    .comparison-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; }
+    .comparison-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 14px; }
+    .comparison-card.pool h3 { color: #60A5FA; }
+    .comparison-card.solo h3 { color: var(--orange); }
+    .comparison-card ul { padding-left: 16px; }
+    .comparison-card li { font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 8px; line-height: 1.6; }
+
+    .ad-unit { margin: 40px 0; text-align: center; }
+    .ad-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 6px; }
+
+    .cta-box { background: var(--bg-surface); border: 1px solid var(--border-orange); border-radius: var(--radius-lg); padding: 32px; margin: 48px 0; text-align: center; }
+    .cta-box h3 { font-size: 1.15rem; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+    .cta-box p { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 20px; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--orange); color: #000 !important; font-weight: 600; font-size: 0.95rem; padding: 11px 22px; border-radius: var(--radius); transition: background var(--transition); }
+    .btn-primary:hover { background: var(--orange-light); color: #000 !important; }
+
+    .related-section { border-top: 1px solid var(--border); padding: 48px 0; }
+    .related-section h3 { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 20px; }
+    .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .related-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; transition: border-color var(--transition); }
+    .related-card:hover { border-color: var(--border-orange); }
+    .related-card h4 { font-size: 0.95rem; font-weight: 600; color: var(--text); margin-bottom: 6px; line-height: 1.4; }
+    .related-card p { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.6; }
+
+    .site-footer { border-top: 1px solid var(--border); padding: 32px 0; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .footer-copy { font-size: 0.8rem; color: var(--text-muted); }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { font-size: 0.8rem; color: var(--text-muted); transition: color var(--transition); }
+    .footer-links a:hover { color: var(--text-secondary); }
+
+    @media (max-width: 640px) {
+      .article-hero { padding: 48px 0 36px; }
+      .comparison-grid { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+  .data-table { width: 100%; border-collapse: collapse; margin: 24px 0 32px; font-size: 0.9rem; }
+    .data-table th { text-align: left; padding: 10px 16px; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); border-bottom: 1px solid var(--border); }
+    .data-table td { padding: 12px 16px; color: var(--text-secondary); border-bottom: 1px solid var(--border); }
+    .data-table td:last-child { font-family: var(--font-mono); color: var(--orange); }
+    .data-table tr:last-child td { border-bottom: none; }
+  .update-note{background:var(--bg-surface);border:1px solid var(--border-orange);border-radius:var(--radius);padding:14px 20px;margin:0 0 28px;font-size:0.9rem;color:var(--text-secondary);}.update-note strong{color:var(--orange);}</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo">
+        <span class="logo-mark">F</span>
+        Faith Mining
+      </a>
+      <nav style="display:flex;gap:24px;align-items:center;">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/#blog" class="nav-link">Blog</a>
+        <a href="/about" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="article-hero">
+    <div class="container">
+      <div class="article-eyebrow">⚡ Mining Guide</div>
+      <h1>Time-of-Use Rates and Demand Charges: How Your Electric Bill Really Works for Miners</h1>
+      <div class="article-meta">
+        <span>✍️ Chris Johnson — Faith Mining LLC</span>
+        <span>📅 December 1, 2026</span>
+        <span>⏱ 10 min read</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="article-body">
+    <div class="container">
+      <div class="prose">
+<div class="update-note"><strong>Figures updated December 1, 2026.</strong> Market examples in this guide use BTC ~$60,970, network difficulty 145.09 trillion, and hashprice ~$26.6 per PH/s per day ($0.0266 per TH/s per day, computed December 1, 2026 from mempool.space data) &mdash; re-verified at publish time. Market numbers move constantly &mdash; re-run your own inputs before acting on them.<br><br>Electricity is priced at $0.11/kWh in this guide only as a labeled assumption &mdash; check your own bill. All revenue and cost figures are the author&rsquo;s calculations at the stated hashprice, before pool fees, and assume the machine actually hits its rated hashrate.</div>
+
+        <p>Most mining calculators ask for one number: your electricity price in cents per kWh. Then they treat it as a flat rate, the same at 3 a.m. as at 6 p.m. For a lot of homes that is wrong, and for a miner &mdash; a machine that draws the same power every hour of every day &mdash; the difference matters more than for almost anything else in the house.</p>
+        <p>Your bill is usually made of three parts, and only the first is the flat number most people quote:</p>
+        <ol>
+          <li><strong>Energy charges</strong> &mdash; what you pay per kWh, which may change by time of day.</li>
+          <li><strong>Demand charges</strong> &mdash; what you pay for your highest rate of use, in kW, which most homes do not see yet but some now do.</li>
+          <li><strong>Fixed charges</strong> &mdash; a daily or monthly service charge that does not change no matter when you run anything.</li>
+        </ol>
+        <p>A miner runs 24 hours a day, so it touches all three. This guide explains each part, works the math on real plans, and answers the question home miners actually ask: is it worth pausing the miner during peak hours, or putting it on a timer?</p>
+
+        <h2>The national average is not your price</h2>
+
+        <p>The U.S. Energy Information Administration&rsquo;s Electric Power Monthly (Table 5.6.A) puts the average residential electricity price at <strong>18.17 cents per kWh for September 2026</strong>, the latest month published, up from 18.05 cents a year earlier (+0.7%). The EIA&rsquo;s Short-Term Energy Outlook projects 18.2 cents for 2026 as a whole.</p>
+
+        <p>That is an average, not a tariff. It is total revenue divided by total kilowatt-hours sold, and it hides a wide spread: in September 2026 the cheapest state, Nevada, averaged 13.25 cents while Hawaii averaged 48.31 cents, and within one state, two neighbours on different plans can pay very different rates at the same hour. The only price that matters for your miner is the one on your bill. Read the rate line, not the national average.</p>
+
+        <p>That is also why this site&rsquo;s guides use $0.11/kWh only as a labeled assumption. It is a reasonable cheap-power number, not a claim about what you pay. At the national average of 18.17 cents, the same miner costs about 65% more to run than at 11 cents &mdash; enough to turn a marginal machine into a money loser. Run your own numbers at your own rate before you buy anything or change a schedule.</p>
+
+        <h2>Time-of-use: the same kWh, a different price</h2>
+
+        <p>A time-of-use (TOU) plan splits the day into periods with different prices. The expensive window &mdash; peak, or on-peak &mdash; is usually the early evening, when everyone gets home, cooks, and turns things on. Off-peak is everything else, and some plans add a super off-peak window overnight or midday.</p>
+
+        <p>Real plans, checked November 2026:</p>
+
+        <table class="data-table">
+          <tr><th>Plan</th><th>Peak window</th><th>Peak</th><th>Off-peak</th></tr>
+          <tr><td>PG&E E-TOU-C, California, summer</td><td>4&ndash;9 p.m. daily</td><td>44&ndash;52&cent;/kWh</td><td>32&ndash;40&cent;/kWh</td></tr>
+          <tr><td>SCE TOU-D-4-9PM, California, summer weekdays</td><td>4&ndash;9 p.m.</td><td>59&cent;/kWh</td><td>33&cent;/kWh</td></tr>
+          <tr><td>SDG&E TOU-DR1, California, summer</td><td>4&ndash;9 p.m.</td><td>69.1&cent;/kWh</td><td>46.4&cent;/kWh (37.4&cent; super off-peak)</td></tr>
+          <tr><td>APS Time-of-Use, Arizona, summer weekdays</td><td>4&ndash;7 p.m.</td><td>34.4&cent;/kWh</td><td>12.3&cent;/kWh</td></tr>
+          <tr><td>Xcel Energy, Colorado, summer weekdays</td><td>5&ndash;9 p.m.</td><td>21.3&cent;/kWh</td><td>7.9&cent;/kWh</td></tr>
+          <tr><td>Pepco R-TOU-P, Maryland, summer</td><td>2&ndash;7 p.m.</td><td>41&cent;/kWh</td><td>18&cent;/kWh</td></tr>
+          <tr><td>Georgia Power Overnight Advantage</td><td>2&ndash;7 p.m. weekdays, Jun&ndash;Sep</td><td>29.8&cent;/kWh</td><td>2.2&cent;/kWh super off-peak, 11 p.m.&ndash;7 a.m.</td></tr>
+        </table>
+
+        <p>The spread is the point. On APS in summer, peak power costs almost three times off-peak power. On Georgia Power&rsquo;s overnight plan, super off-peak power costs less than a tenth of peak. On a flat-rate plan, the spread is zero and none of this applies &mdash; which is itself useful to know, because it tells you a timer would save you nothing.</p>
+
+        <p>Peak windows also change with the season. APS in winter charges 32.5 cents at peak and 12.4 cents off-peak, with a 10 a.m. to 3 p.m. super off-peak window at 3.5 cents. Pepco&rsquo;s winter peak is 31 cents against 16 cents off-peak, in two windows (6&ndash;9 a.m. and 5&ndash;9 p.m.). Check your plan&rsquo;s winter and summer tables separately; a schedule that works in July can be wrong in January.</p>
+
+<div class="ad-unit">
+          <div class="ad-label">Advertisement</div>
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-client="ca-pub-4198818748800027"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+
+                <h2>Worked example: pausing through peak on APS</h2>
+
+        <p>Take the Avalon Q in Eco mode: 53 TH/s at about 850 W. At today&rsquo;s hashprice of $0.0266 per TH/s per day, it earns about <strong>$1.41 a day</strong> running 24 hours. It uses 20.4 kWh a day (0.85 kW &times; 24 hours).</p>
+
+        <p>On the APS summer plan above, running all day costs:</p>
+
+        <ul>
+          <li>Peak: 3 hours &times; 0.85 kW &times; $0.344 = $0.88</li>
+          <li>Off-peak: 21 hours &times; 0.85 kW &times; $0.123 = $2.20</li>
+          <li>Total: <strong>$3.07 a day</strong>, a blended rate of about 15.1 cents per kWh</li>
+          <li>Net cost after mining revenue: $3.07 &minus; $1.41 = <strong>$1.66 a day</strong></li>
+        </ul>
+
+        <p>Now pause the miner for the three peak hours and run it 21 hours a day instead:</p>
+
+        <ul>
+          <li>Power: 21 hours &times; 0.85 kW &times; $0.123 = <strong>$2.20 a day</strong></li>
+          <li>Revenue: $1.41 &times; 21/24 = <strong>$1.24 a day</strong></li>
+          <li>Net cost: $2.20 &minus; $1.24 = <strong>$0.96 a day</strong></li>
+        </ul>
+
+        <p>Pausing saves about <strong>$0.70 a day, roughly $21 a month</strong> &mdash; even though you give up three hours of mining revenue. The peak electricity you avoid costs more than the bitcoin you lose. That is the general rule: pausing pays when the peak price is high enough that the power saved is worth more than the revenue lost. At a hashprice of $26.6/PH/day and a 22-cent spread, it pays clearly. At a 5-cent spread, it would not.</p>
+
+        <p>The same test on Georgia Power&rsquo;s overnight plan is even starker. Running only the 11 p.m. to 7 a.m. super off-peak window (8 hours at 2.2 cents) costs $0.15 a day in power and earns $0.47 &mdash; the miner pays for its own power in those hours, before fixed charges. But that is only 8 hours of hashing a day, and the other 16 hours at 10.2 cents are still there if you run through them. A plan like that rewards a miner that runs hard overnight and rests in the afternoon, not one that runs flat out.</p>
+
+        <p>Two cautions. First, the fixed service charge does not change when you pause &mdash; it is on the bill either way, so it does not enter this comparison. Second, hashprice moves. If hashprice doubles, the revenue you give up by pausing doubles too, and the pause may stop paying. Re-run the comparison at the hashprice on the day you decide, not the one in this guide.</p>
+
+        <h2>Demand charges: paying for your highest kW, not just your kWh</h2>
+
+        <p>A demand charge is different from both flat and time-of-use pricing. Instead of charging only for total energy (kWh), it charges for your highest rate of use (kW) during the billing period &mdash; usually the highest average draw over a 15- or 60-minute window, sometimes only during on-peak hours.</p>
+
+        <p>The formula is simple:</p>
+
+        <div class="callout-box">
+          <p><strong>Demand charge = highest kW in the measurement window &times; rate per kW</strong></p>
+        </div>
+
+        <p>One example, from CORE Electric Cooperative in Colorado: residential members pay <strong>$5.47 per kW</strong> on their highest usage in a 60-minute period during on-peak hours (4&ndash;8 p.m.) in the billing period. Their example: an oven (4 kW) and a clothes dryer (4 kW) running together in the same hour set a peak demand of 8 kW, and 8 &times; $5.47 = <strong>$43.76</strong> for the month &mdash; from one hour.</p>
+
+        <p>For a miner, the math is unforgiving because a miner never rests. A machine that runs 24 hours a day sets its full draw as your peak demand, every month, if its hours fall inside the demand window:</p>
+
+        <table class="data-table">
+          <tr><th>Miner</th><th>Power</th><th>Added demand charge at $5.47/kW</th></tr>
+          <tr><td>Avalon Nano 3S, High</td><td>140 W</td><td>$0.77/month</td></tr>
+          <tr><td>Avalon Q, Eco</td><td>~850 W</td><td>$4.65/month</td></tr>
+          <tr><td>Avalon Q, Super</td><td>1,674 W</td><td>$9.16/month</td></tr>
+          <tr><td>Antminer S21 XP</td><td>3,645 W</td><td>$19.94/month</td></tr>
+        </table>
+
+        <p>That is on top of the energy charge, not instead of it. A full-size ASIC on a demand-charge plan pays about $20 a month just for the privilege of drawing 3.6 kW at the wrong hour &mdash; and if you run two of them, it doubles.</p>
+
+        <p>The good news: most residential bills still do not have a separate demand charge. It is standard for commercial customers, and it is spreading to residential customers mainly at co-ops and municipal utilities, and in some solar-customer plans &mdash; Colorado Springs Utilities, for example, approved a residential demand option in September 2026 at $0.3608 per kW per day in summer ($0.2462 in winter) on the highest on-peak 15-minute interval. Check your bill for a line item in dollars per kW. If it is not there, you do not have one &mdash; yet. If it is there, a miner that runs through the demand window is paying it every month, and pausing through that window is the only way to cut it. Note that a demand charge is set by one bad interval: a single hour when the miner, the oven, and the dryer all run together can set the charge for the whole month.</p>
+
+        <h2>Does a timer or smart plug actually save money?</h2>
+
+        <p>It can, but only when the spread pays for it. Work the same comparison as the APS example above, with your plan&rsquo;s actual peak and off-peak prices and today&rsquo;s hashprice. The saving is real when:</p>
+
+        <ul>
+          <li>The peak-to-off-peak spread is large (roughly 15 cents or more), and</li>
+          <li>The peak window is short enough that pausing does not cost much revenue &mdash; three or four hours, not twelve.</li>
+        </ul>
+
+        <p>A basic plug-in timer or smart plug is cheap, and at a $21-a-month saving it pays for itself in the first month. At a $2-a-month saving, it is not worth the hassle. The plan decides, not the gadget.</p>
+
+        <p>A few practical rules if you do schedule a miner:</p>
+
+        <ul>
+          <li><strong>Use the miner&rsquo;s own controls first.</strong> Some home miners have a schedule or thermostat mode built in. That is cleaner than cutting power externally, and the machine ramps down properly instead of losing power mid-hash.</li>
+          <li><strong>Respect the load.</strong> A timer or smart plug must be rated for the miner&rsquo;s continuous draw. A small home miner at 140&ndash;850 W on a properly rated plug is one thing; a full-size ASIC at 3,600 W is not a plug-in-timer job at all &mdash; it needs a dedicated circuit, and any switching should be done by proper electrical hardware, not a consumer smart plug. Never run a miner on a light extension cord or a power strip.</li>
+          <li><strong>Expect a ramp-up.</strong> A miner that has been off takes minutes to get back to full hashrate. That lost ramp time is small against a three-hour pause, but it counts against a schedule that cycles on and off every hour.</li>
+          <li><strong>Check the warranty and the manual.</strong> Daily power-cycling is normal use for most home miners, but if your machine&rsquo;s documentation says otherwise, follow it.</li>
+          <li><strong>Do not chase the cheapest hour at the cost of the machine.</strong> Running only the eight cheapest hours a day, as in the Georgia Power example, earns less total bitcoin than running 21 hours. The question is net cost per day, not the lowest possible power price. Run the full comparison, not just the headline rate.</li>
+        </ul>
+
+        <h2>How to read your own bill</h2>
+
+        <p>Before you change anything, spend ten minutes with a recent bill:</p>
+
+        <ol>
+          <li><strong>Find your plan name.</strong> It is usually near the top &mdash; flat, time-of-use, or something with &ldquo;TOU&rdquo; in it. If you cannot find it, call the utility; the name determines everything else.</li>
+          <li><strong>Find the peak window and the prices.</strong> Note the summer and winter tables separately, and whether weekends are off-peak all day &mdash; many plans treat them that way.</li>
+          <li><strong>Look for a demand line.</strong> Search for &ldquo;$/kW&rdquo; or &ldquo;demand.&rdquo; Note the rate, the window (all hours or on-peak only), and the interval (15 or 60 minutes).</li>
+          <li><strong>Note the fixed charge.</strong> It is the part of the bill scheduling cannot change. Do not count it as a saving.</li>
+          <li><strong>Work the pause test.</strong> Using your miner&rsquo;s watts and hashrate, your peak and off-peak prices, and today&rsquo;s hashprice, compare running 24 hours against pausing through peak. The formula is in the APS example above &mdash; copy it with your numbers.</li>
+        </ol>
+
+        <p>If your utility offers a choice of plans, run the same test for each plan, at your actual usage pattern, before switching. A TOU plan only beats a flat plan if you can actually shift load out of peak. A miner that runs 24 hours a day on a TOU plan with a high peak price can cost more than the same miner on a flat plan &mdash; the blended rate in the APS example, 15.1 cents, is higher than a flat 11-cent rate, and the only reason pausing wins there is that the pause exists. If you cannot or will not pause, the flat plan may be cheaper.</p>
+
+        <h2>The bottom line</h2>
+
+        <p>Your electricity price is not one number. It is a schedule &mdash; different prices at different hours, sometimes a separate charge for your highest kilowatt, and a fixed charge that never moves. A miner runs all day, so it pays the worst version of that schedule unless you do something about it.</p>
+
+        <p>At today&rsquo;s hashprice (~$26.6/PH/day), pausing a home miner through a three-hour peak window on a plan with a wide spread saves real money &mdash; about $0.70 a day, $21 a month, on the APS example &mdash; because the peak power avoided is worth more than the bitcoin lost. On a flat plan, or a plan with a narrow spread, a timer saves nothing. And on a plan with a demand charge, a miner running through the demand window adds a fixed monthly cost per kilowatt that no amount of cheap overnight power removes.</p>
+
+        <p>So read the bill first, work the pause test with your own numbers, and let the plan decide. The cheapest miner is not the one with the lowest hashrate per dollar &mdash; it is the one running on the cheapest hours you can actually use.</p>
+
+        <p>If you want to run your own numbers first, the free <a href="https://tools.faithmining.net/bitcoin-miner-roi/">Faith Mining Bitcoin Miner ROI Calculator</a> prices a machine at current network figures, the <a href="https://tools.faithmining.net/solo-mining-odds/">Solo Mining Odds Calculator</a> computes your chance of finding a whole block at current difficulty, and the <a href="/blog/hashprice-explained">hashprice guide</a> explains the one number behind all of it.</p>
+
+        <div class="cta-box">
+          <h3>Faith Mining Solo Pool</h3>
+          <p>A transparent, low-fee Bitcoin solo pool built by a real operator. It is live now.</p>
+          <a href="https://solo.faithmining.net" class="btn-primary">Visit solo.faithmining.net &rarr;</a>
+        </div>
+
+<div class="ad-unit">
+          <div class="ad-label">Advertisement</div>
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-client="ca-pub-4198818748800027"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+
+<p style="font-size:0.85rem;color:var(--text-muted);">Sources: U.S. average residential rate &mdash; EIA Electric Power Monthly, Table 5.6.A, September 2026: 18.17&cent;/kWh residential, $180.87 average September bill (https://energyfactbook.com/electric-power-monthly/); EIA Short-Term Energy Outlook, November 2026: 2026 residential projection 18.2&cent;/kWh. Time-of-use plan examples &mdash; PG&E E-TOU-C, SCE TOU-D-4-9PM, SDG&E TOU-DR1, APS, Xcel Colorado, Dominion Virginia, rates checked November 10, 2026 (https://homeenergyplanner.com/time-of-use-electricity-rates/); Pepco R-TOU-P Maryland, rates effective October 1, 2026, summer on-peak 41&cent; / off-peak 18&cent;, winter 31&cent; / 16&cent; (https://www.pepco.com/WaysToSave/ForYourHome/Pages/MD/TimeOfUseRate.aspx); Georgia Power Overnight Advantage, super off-peak 2.2&cent;/kWh 11 p.m.&ndash;7 a.m. (https://solutionenergy.com/time-of-use-rates-explained/). Demand charges &mdash; CORE Electric Cooperative, $5.47/kW on highest 60-minute on-peak demand, 4&ndash;8 p.m. (https://core.coop/member-services/rates-regulations/demand-charge/); Colorado Springs Utilities demand option, $0.3608/kW/day summer, $0.2462 winter, highest on-peak 15-minute interval (https://solarexaminer.com/posts/residential-demand-charges-explained/). Miner figures &mdash; Avalon Q Eco 53 TH/s at ~850 W, Super 90 TH/s at 1,674 W; Avalon Nano 3S 6 TH/s at 140 W; Antminer S21 XP 270 TH/s at 3,645 W (see the <a href="/blog/heating-your-home-with-a-bitcoin-miner">heating guide</a> for sources). Network figures December 1, 2026 &mdash; BTC ~$60,970, difficulty 145.09T (up 7.61% on November 27, 2026), hashprice $26.6/PH/day, computed December 1, 2026 from mempool.space data (https://joulemath.com/asic/; Simple Mining stats read December 1, 2026, 8:58 AM CT, https://www.simplemining.io/stats; Luxor Hashrate Index, https://hashrateindex.com/blog/hashprice-at-all-time-lows-so-far/). APS, Georgia Power, CORE and Colorado Springs figures are the author&rsquo;s own calculations at the stated hashprice and the quoted plan rates; re-verify plan rates on your utility&rsquo;s site before acting, as tariffs change.</p>
+
+              </div>
+
+      <div class="related-section">
+        <h3>More from Faith Mining</h3>
+        <div class="related-grid">
+          <a href="/blog/electricity-costs-mining-profitability" class="related-card">
+            <h4>Electricity Costs and Mining Profitability</h4>
+            <p>Power is the biggest cost in mining. How to work out what your electricity really costs you per bitcoin mined.</p>
+          </a>
+          <a href="/blog/hashprice-explained" class="related-card">
+            <h4>Hashprice Explained: The One Number That Tells You What Your Miner Earns</h4>
+            <p>Hashprice ($/PH/day) collapses price, difficulty, and fees into a single number — learn to read it and you can price any miner in seconds.</p>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">© <span id="year"></span> Faith Mining LLC</p>
+      <nav class="footer-links">
+        <a href="/">Home</a>
+        <a href="/#blog">Blog</a>
+        <a href="/about">About</a>
+        <a href="mailto:info@faithmining.net">Contact</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Use</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
