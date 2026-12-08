@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solo Mining Pools Compared: CKPool, Mining Dutch, and 2Miners Solo — Faith Mining</title>
+  <meta name="description" content="CKPool, Mining Dutch, and 2Miners Solo all sell the same lottery ticket with different fine print. Fees, payout mechanics, merged mining, and your real odds at home hashrate — compared with verified numbers.">
+  <link rel="canonical" href="https://www.faithmining.net/blog/solo-mining-pools-compared">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4198818748800027" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #0C0C0F; --bg-surface: #141418; --bg-elevated: #1C1C23;
+      --border: rgba(255,255,255,0.06); --border-orange: rgba(247,147,26,0.35);
+      --text: #EDEDF0; --text-secondary: #9292A0; --text-muted: #4A4A5A;
+      --orange: #F7931A; --orange-light: #FFA733; --orange-glow: rgba(247,147,26,0.10);
+      --font: 'Inter', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --radius: 10px; --radius-lg: 14px; --transition: 150ms ease;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    a { color: var(--orange); text-decoration: none; }
+    a:hover { color: var(--orange-light); }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    .prose { max-width: 720px; margin: 0 auto; }
+
+    .site-header { position: sticky; top: 0; z-index: 100; background: rgba(12,12,15,0.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .header-inner { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1rem; color: var(--text); }
+    .logo:hover { color: var(--text); }
+    .logo-mark { width: 30px; height: 30px; background: var(--orange); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #000; font-weight: 800; font-size: 0.9rem; flex-shrink: 0; }
+    .nav-link { font-size: 0.85rem; font-weight: 500; color: var(--text-secondary); transition: color var(--transition); }
+    .nav-link:hover { color: var(--text); }
+
+    .article-hero { padding: 64px 0 48px; text-align: center; position: relative; }
+    .article-hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 900px; height: 400px;
+      background: radial-gradient(ellipse at center top, rgba(247,147,26,0.15) 0%, rgba(247,147,26,0.05) 45%, transparent 70%);
+      pointer-events: none;
+    }
+    .article-eyebrow { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--orange); background: var(--orange-glow); border: 1px solid var(--border-orange); padding: 4px 14px; border-radius: 100px; margin-bottom: 20px; }
+    .article-hero h1 { font-size: clamp(1.8rem, 4.5vw, 2.8rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 20px; max-width: 780px; margin-left: auto; margin-right: auto; }
+    .article-meta { display: flex; align-items: center; justify-content: center; gap: 20px; font-size: 0.82rem; color: var(--text-muted); flex-wrap: wrap; }
+
+    .article-body { padding: 0 0 80px; }
+    .prose h2 { font-size: 1.5rem; font-weight: 700; color: var(--text); letter-spacing: -0.02em; margin: 48px 0 16px; line-height: 1.3; }
+    .prose h3 { font-size: 1.1rem; font-weight: 600; color: var(--text); margin: 32px 0 12px; }
+    .prose p { font-size: 1rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 20px; }
+    .prose p strong { color: var(--text); font-weight: 600; }
+    .prose ul, .prose ol { padding-left: 24px; margin-bottom: 20px; }
+    .prose li { font-size: 1rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 8px; }
+    .prose li strong { color: var(--text); }
+
+    .callout-box { background: var(--bg-surface); border-left: 3px solid var(--orange); border-radius: 0 var(--radius) var(--radius) 0; padding: 20px 24px; margin: 32px 0; }
+    .callout-box p { margin: 0; font-size: 0.95rem; }
+
+    .comparison-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 32px 0; }
+    .comparison-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; }
+    .comparison-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 14px; }
+    .comparison-card.pool h3 { color: #60A5FA; }
+    .comparison-card.solo h3 { color: var(--orange); }
+    .comparison-card ul { padding-left: 16px; }
+    .comparison-card li { font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 8px; line-height: 1.6; }
+
+    .ad-unit { margin: 40px 0; text-align: center; }
+    .ad-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 6px; }
+
+    .cta-box { background: var(--bg-surface); border: 1px solid var(--border-orange); border-radius: var(--radius-lg); padding: 32px; margin: 48px 0; text-align: center; }
+    .cta-box h3 { font-size: 1.15rem; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+    .cta-box p { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 20px; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--orange); color: #000 !important; font-weight: 600; font-size: 0.95rem; padding: 11px 22px; border-radius: var(--radius); transition: background var(--transition); }
+    .btn-primary:hover { background: var(--orange-light); color: #000 !important; }
+
+    .related-section { border-top: 1px solid var(--border); padding: 48px 0; }
+    .related-section h3 { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 20px; }
+    .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .related-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; transition: border-color var(--transition); }
+    .related-card:hover { border-color: var(--border-orange); }
+    .related-card h4 { font-size: 0.95rem; font-weight: 600; color: var(--text); margin-bottom: 6px; line-height: 1.4; }
+    .related-card p { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.6; }
+
+    .site-footer { border-top: 1px solid var(--border); padding: 32px 0; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .footer-copy { font-size: 0.8rem; color: var(--text-muted); }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { font-size: 0.8rem; color: var(--text-muted); transition: color var(--transition); }
+    .footer-links a:hover { color: var(--text-secondary); }
+
+    @media (max-width: 640px) {
+      .article-hero { padding: 48px 0 36px; }
+      .comparison-grid { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+
+    .prose table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 0.88rem; }
+    .prose th { text-align: left; font-weight: 600; color: var(--text); padding: 10px 12px; border-bottom: 1px solid var(--border-orange); }
+    .prose td { color: var(--text-secondary); padding: 10px 12px; border-bottom: 1px solid var(--border); line-height: 1.6; }
+    .prose td strong { color: var(--text); }
+    .prose table code { font-family: var(--font-mono); font-size: 0.82rem; color: var(--text); }
+    @media (max-width: 640px) { .prose table { font-size: 0.78rem; } .prose th, .prose td { padding: 8px 6px; } }
+  .update-note{background:var(--bg-surface);border:1px solid var(--border-orange);border-radius:var(--radius);padding:14px 20px;margin:0 0 28px;font-size:0.9rem;color:var(--text-secondary);}.update-note strong{color:var(--orange);}</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo">
+        <span class="logo-mark">F</span>
+        Faith Mining
+      </a>
+      <nav style="display:flex;gap:24px;align-items:center;">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/#blog" class="nav-link">Blog</a>
+        <a href="/about" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="article-hero">
+    <div class="container">
+      <div class="article-eyebrow">🎰 Solo Mining</div>
+      <h1>Solo Mining Pools Compared: CKPool, Mining Dutch, and 2Miners Solo</h1>
+      <div class="article-meta">
+        <span>✍️ Chris Johnson — Faith Mining LLC</span>
+        <span>📅 December 8, 2026</span>
+        <span>⏱ 10 min read</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="article-body">
+    <div class="container">
+      <div class="prose">
+
+        <div class="update-note"><strong>Figures updated December 8, 2026.</strong> Market examples in this guide use BTC ~$46,900, network difficulty 145.09 trillion, network hashrate ~989 EH/s, and hashprice ~$21 per PH/s per day &mdash; re-verified at publish time. Market numbers move constantly &mdash; re-run your own inputs before acting on them.<br><br>Electricity is priced at $0.11/kWh in this guide only as a labeled assumption &mdash; check your own bill. All revenue and odds figures are the author&rsquo;s calculations at the stated network figures, before pool fees, and assume the machine actually hits its rated hashrate.</div>
+        <p>Solo mining sounds simple: point your miner at a pool, and if your machine finds a block, the whole reward is yours. The catch is that &ldquo;solo pool&rdquo; describes three different services that look alike on the surface and work differently where it counts &mdash; what fee you pay, how the reward reaches you, and what happens to your money while you wait.</p>
+
+        <p>This guide compares the three solo options a home miner is most likely to consider: Solo CKPool, Mining Dutch&rsquo;s SOLO mode, and 2Miners&rsquo; BTC SOLO pool. The comparison is for Bitcoin solo mining first, with a look at Bitcoin Cash on Mining Dutch, because that is where the odds change enough to matter.</p>
+
+        <h2>What a solo pool actually does</h2>
+
+        <p>A solo pool is not a pool in the usual sense. In a regular pool, your shares earn you a cut of every block the pool finds. In solo mining, your shares earn you nothing. Your miner competes alone for the full block reward, and the &ldquo;pool&rdquo; only provides the infrastructure: the Stratum server, the block templates, and the connection to the network. If you find nothing, you get nothing. If you find a block, you keep the reward minus the service fee.</p>
+
+        <p>That is why the details below matter more than they would for a regular pool. There is no daily payout smoothing over a bad fee or a slow payout system. The fee is charged once, on the day you win, and the payout path decides how fast &mdash; and how safely &mdash; a six-figure reward reaches your wallet.</p>
+
+        <h2>The three pools at a glance</h2>
+
+        <table>
+          <tr><th></th><th>Solo CKPool</th><th>Mining Dutch SOLO</th><th>2Miners BTC SOLO</th></tr>
+          <tr><td><strong>Fee (BTC solo)</strong></td><td>2%</td><td>1%</td><td>1.5%</td></tr>
+          <tr><td><strong>When the fee is charged</strong></td><td>Only when you find a block</td><td>Only when you find a block</td><td>Only when you find a block</td></tr>
+          <tr><td><strong>How the reward reaches you</strong></td><td>Written into the block&rsquo;s coinbase, paid to your address</td><td>Credited to your pool balance, paid out every 15 minutes once you reach your threshold</td><td>Credited to your 2Miners account, paid automatically every 2 hours once you reach 0.05 BTC</td></tr>
+          <tr><td><strong>Minimum payout</strong></td><td>None &mdash; the block is the payout</td><td>You set your own threshold</td><td>0.05 BTC</td></tr>
+          <tr><td><strong>Withdrawal cost</strong></td><td>None</td><td>0.00005 BTC</td><td>None &mdash; the pool covers it</td></tr>
+          <tr><td><strong>Registration</strong></td><td>None &mdash; your BTC address is your username</td><td>Account required</td><td>None &mdash; your BTC address is your username</td></tr>
+          <tr><td><strong>Merged mining</strong></td><td>None</td><td>Free (Namecoin, Emercoin, and others)</td><td>None</td></tr>
+          <tr><td><strong>Coins</strong></td><td>Bitcoin only</td><td>Bitcoin, Bitcoin Cash, and 40+ others</td><td>Bitcoin only (SOLO); other coins on PPLNS</td></tr>
+          <tr><td><strong>Running since</strong></td><td>2014</td><td>2014</td><td>BTC SOLO launched March 2026</td></tr>
+        </table>
+
+        <p>The fee column deserves a second look, because the cheapest fee is not automatically the best deal. On a block worth ~3.17 BTC (about $148,500 at today&rsquo;s price), the fees work out to roughly $2,970 on CKPool, $2,230 on 2Miners, and $1,485 on Mining Dutch. That is a real difference &mdash; about $1,500 between the highest and lowest &mdash; but it only ever matters on the day you win, and it is the smallest of the differences between these services. The payout path and the track record matter more.</p>
+
+        <h2>Solo CKPool: the proven one</h2>
+
+        <p>Solo CKPool has run since 2014 and is operated by Con Kolivas, the developer behind cgminer and the ckpool software itself. More than 300 blocks have been found through it since launch, including 13 in the twelve months to November 8, 2026. The most recent was block 977,057 on November 22, 2026, found by a miner running about 11 TH/s &mdash; roughly two Avalon Nano 3S units &mdash; for 3.1287 BTC, worth about $191,000 at the price that day.</p>
+
+        <p>Its model is the simplest of the three. There is no account, no dashboard balance, and no withdrawal. You point your miner at <code>stratum.ckpool.org:3333</code>, use your Bitcoin address as the username, and put anything as the password. If your miner finds a block, the coinbase transaction of that block pays 98% of the reward to your address and 2% to the pool. The fee went from 1.5% to 2% on September 1, 2026, which the pool attributes to server costs.</p>
+
+        <p>That direct coinbase payout is the feature that matters most. The reward never sits in a pool-controlled wallet, so there is no balance to withdraw, no threshold to reach, and no counterparty holding your money between the block and your wallet. The trade-off is the protocol&rsquo;s own rule: a coinbase reward cannot be spent until the block has 100 confirmations, roughly 16 hours. That applies on every chain and every pool, and no service can shorten it.</p>
+
+        <p>Two practical details. First, your address must be one you control the keys to &mdash; not an exchange deposit address, because many exchanges reject coinbase deposits. Second, CKPool runs a separate high-difficulty port, 4334, for rented hashrate; ordinary miners belong on 3333. Stratum V2 is also available on port 3336.</p>
+
+        <p>CKPool offers no merged mining and no other coins. It does one thing, and its record of actually paying out is the argument for it.</p>
+
+        <h2>Mining Dutch SOLO: the flexible one</h2>
+
+        <p>Mining Dutch is a Dutch pool running since 2014, and its SOLO mode works differently from CKPool in almost every respect except the one that counts: if you find a block, you keep the whole reward minus the fee.</p>
+
+        <p>The fee for Bitcoin SOLO is 1%, the lowest of the three for BTC. For Bitcoin Cash SOLO it is 0.5%. Other coins vary &mdash; the pool lists SOLO fees per coin, so check the page for the coin you actually plan to mine rather than assuming the headline rate applies.</p>
+
+        <p>The payout path is the big difference. A block you find is credited to your balance on the Mining Dutch site, not written into the block&rsquo;s coinbase for you. Payouts run every 15 minutes once your balance reaches the threshold you set yourself on your Wallets page, and the pool passes on the on-chain cost: 0.00005 BTC for Bitcoin, 0.000003 BCH for Bitcoin Cash. A single block clears any sane threshold immediately, so in practice the wait is the next 15-minute payout run, not days. But your reward does pass through the pool&rsquo;s wallet, which means you are trusting the operator between the block and your payout, and you need an account with a username and worker name to mine there at all.</p>
+
+        <p>What Mining Dutch gives you in return is flexibility. You can switch between SOLO and the pool&rsquo;s shared modes (D-PPS, PROP, PPLNS) with one click in the dashboard, with no miner restart &mdash; so the same machine can run solo for a while and switch back to steady payouts when you want. Merged mining is free: mining BTC or BCH there also earns Emercoin, Namecoin, Fractal Bitcoin (merged), Terracoin, and Xaya at no extra cost and no loss of hashrate. And it covers far more than Bitcoin: the pool lists 40+ coins, and its Bitcoin Cash pool has found 4,060 BCH blocks since August 2017, with a solo block as recently as December 5, 2026. Its Bitcoin pool is smaller &mdash; 32 BTC blocks since November 2020, the latest on August 28, 2026 &mdash; which is worth knowing, because a pool&rsquo;s own block history is the only public proof its solo mode works end to end.</p>
+
+        <p>Connection is regional: <code>americas.mining-dutch.nl:3703</code> for Bitcoin Cash, and <code>americas.mining-dutch.nl:3465</code> for Bitcoin, with Europe, Asia, and Australia endpoints on the same ports. Check the coin&rsquo;s own page on the pool&rsquo;s site before you connect, because the ports differ by coin.</p>
+
+        <div class="ad-unit">
+          <div class="ad-label">Advertisement</div>
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-client="ca-pub-4198818748800027"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+
+        <h2>2Miners BTC SOLO: the new one</h2>
+
+        <p>2Miners has run multi-coin pools since 2017, but its Bitcoin SOLO pool is new &mdash; launched in March 2026. The fee is 1.5%, between CKPool and Mining Dutch. There is no registration: your Bitcoin address is your worker name, and the pool runs regional servers in Europe, the USA, and Asia (<code>solo-btc.2miners.com:2323</code>, with <code>us-solo-btc</code> and <code>asia-solo-btc</code> on the same port).</p>
+
+        <p>The payout path sits between the other two. The reward is credited to your 2Miners account and paid automatically every two hours once the balance reaches 0.05 BTC, and the pool covers the payout transaction fee. One block is about 3.17 BTC, so a win clears the threshold immediately and pays out in the next two-hour cycle. That is fast enough that the delay hardly matters &mdash; but it is still a pool-held balance, not a direct coinbase payment, so the same trust point as Mining Dutch applies.</p>
+
+        <p>2Miners is upfront about why it only offers Bitcoin in SOLO mode: competing with Foundry, AntPool, and F2Pool on shared PPLNS payouts would need hundreds of exahashes of pooled hashrate, and without that scale, miners in a small shared pool would wait unpredictably long between blocks. SOLO sidesteps the problem, because your odds are your own hashrate against the network, not the pool&rsquo;s size.</p>
+
+        <p>The honest caveat is the track record. The pool has run for less than a year, and its Bitcoin solo block history is short compared with CKPool&rsquo;s twelve years or Mining Dutch&rsquo;s nine years of BCH solo blocks. That does not make it unreliable &mdash; 2Miners has three years of experience running Bitcoin Cash SOLO on the same codebase &mdash; but a solo service earns trust one paid-out block at a time, and this one has had less time to earn it.</p>
+
+        <h2>The odds at home hashrate</h2>
+
+        <p>No pool changes your odds. A solo pool does not make your miner luckier; it only changes what happens if you get lucky. The odds are your hashrate against the network, and at today&rsquo;s difficulty of 145.09 trillion and ~989 EH/s of network hashrate, they are long for any home machine.</p>
+
+        <table>
+          <tr><th>Miner</th><th>Hashrate</th><th>Expected wait for one BTC block</th><th>Chance of a block in one year</th></tr>
+          <tr><td>Bitaxe Gamma</td><td>1.2 TH/s</td><td>~15,660 years</td><td>~0.01%</td></tr>
+          <tr><td>Avalon Nano 3S</td><td>6 TH/s</td><td>~3,130 years</td><td>~0.03%</td></tr>
+          <tr><td>Avalon Q</td><td>90 TH/s</td><td>~209 years</td><td>~0.48%</td></tr>
+          <tr><td>1 PH/s of ASICs</td><td>1,000 TH/s</td><td>~18.8 years</td><td>~5.2%</td></tr>
+          <tr><td>10 PH/s of ASICs</td><td>10,000 TH/s</td><td>~1.9 years</td><td>~41%</td></tr>
+        </table>
+
+        <p>Those are expected waits, not guarantees &mdash; a 0.48% annual chance means you could still win in month one, and a 41% chance means you could still wait five years. The point of the table is scale: a single home ASIC solo-mining Bitcoin is a lottery ticket, not a plan.</p>
+
+        <p>The electricity math makes the same point from the other side. An Avalon Q at 90 TH/s draws about 1,674 W, which is about 40 kWh a day, or about $4.42 a day at the $0.11/kWh assumption. Over the expected 76,000-day wait for a block, that is roughly $337,000 in power for a block worth about $148,500. Even in Eco mode at 53 TH/s and ~850 W, the expected power cost to find one block is roughly $290,000. Solo Bitcoin mining at home power prices costs more in electricity than the block is worth, on average. That is not a reason to never do it &mdash; a lottery ticket is allowed to be a bad investment &mdash; but it is a reason to size the bet honestly: the cost of playing is your power bill, every day, for as long as you run.</p>
+
+        <h2>The Bitcoin Cash alternative</h2>
+
+        <p>The same hardware on the same pool looks very different on a smaller network. Bitcoin Cash runs about 4.0 EH/s against Bitcoin&rsquo;s ~989 EH/s, with the same 3.125-coin block subsidy and the same 10-minute blocks. A block is worth far less &mdash; about $580 at today&rsquo;s BCH price of ~$186 &mdash; but the wait collapses:</p>
+
+        <table>
+          <tr><th>Miner</th><th>Hashrate</th><th>Expected wait for one BCH block</th><th>Chance of a block in one year</th></tr>
+          <tr><td>Avalon Nano 3S</td><td>6 TH/s</td><td>~12.7 years</td><td>~7.6%</td></tr>
+          <tr><td>Avalon Q</td><td>90 TH/s</td><td>~10 months</td><td>~69%</td></tr>
+          <tr><td>Small home fleet, ~114 TH/s</td><td>114 TH/s</td><td>~8 months</td><td>~78%</td></tr>
+        </table>
+
+        <p>That is why Mining Dutch&rsquo;s BCH SOLO mode gets attention from home miners: the same machine that has a 0.48% annual chance on Bitcoin has about a 69% annual chance on Bitcoin Cash. The expected value per terahash is nearly identical on both networks &mdash; about $0.021 per TH/s per day before power &mdash; because the smaller prize and the shorter wait cancel out. What changes is the shape of the gamble: many small wins instead of one enormous one you will probably never see.</p>
+
+        <p>The power math still applies. An Avalon Q&rsquo;s expected power cost to find one BCH block is about $1,366 at the $0.11/kWh assumption, against a block worth about $580. Solo mining is still a negative-expectation bet after power at home rates. The difference is that on BCH the bet resolves in months, so you find out whether you won while the machine is still worth running.</p>
+
+        <h2>Which pool fits which miner</h2>
+
+        <p><strong>Pick Solo CKPool if you want the most proven path and the cleanest payout.</strong> No account, no balance, no threshold &mdash; the block pays your address directly, and more than 300 paid-out blocks since 2014 back that up. You pay the highest fee of the three, 2%, but it only costs you on the day you win, and on a ~$148,500 block the difference from the cheapest option is about $1,500. Best for a miner who will point a machine at solo and leave it there.</p>
+
+        <p><strong>Pick Mining Dutch SOLO if you want flexibility and the cheapest Bitcoin fee.</strong> At 1% for BTC and 0.5% for BCH, it keeps the most of a win, and the one-click switch between SOLO and shared modes means the same machine can flip back to steady payouts without a restart. Free merged mining is a genuine extra. Accept that the reward passes through a site balance and that you need an account. Best for a miner who wants to try solo without committing to it, and for anyone mining Bitcoin Cash, where the odds are actually in reach.</p>
+
+        <p><strong>Pick 2Miners BTC SOLO if you want a middle fee with no account and you are comfortable with a newer service.</strong> The 1.5% fee, the two-hour automatic payouts, and the pool covering the payout transaction fee are all reasonable. Best for a miner who likes 2Miners&rsquo; dashboard and mobile app, or who is already mining other coins there. Just know the Bitcoin solo track record is months old, not years.</p>
+
+        <p><strong>Pick none of them if you need the money.</strong> Solo mining pays nothing until it pays everything, and at home hashrate the expected wait for a Bitcoin block is measured in centuries. If steady income matters, a regular shared pool is the honest choice &mdash; the <a href="/blog/pool-mining-vs-solo-mining">pool vs solo guide</a> and the <a href="/blog/hashprice-explained">hashprice guide</a> cover that side of the decision.</p>
+
+        <h2>The bottom line</h2>
+
+        <p>These three pools sell the same lottery ticket with different fine print. CKPool charges 2% and pays you straight from the block, with the longest record of actually doing it. Mining Dutch charges 1% for Bitcoin and 0.5% for Bitcoin Cash, pays through a site balance every 15 minutes, and lets you switch back to pooled mining with one click. 2Miners charges 1.5%, pays every two hours above 0.05 BTC, and is the newest of the three on Bitcoin.</p>
+
+        <p>None of them changes your odds, and at home hashrate the odds on Bitcoin are measured in centuries &mdash; an Avalon Q has about a 0.5% chance of a block in a year, and the expected power bill to find one is more than double the block&rsquo;s value. Bitcoin Cash on Mining Dutch is the one place the same hardware gets a realistic shot, with about a 69% annual chance for that same Avalon Q, for a block worth about $580.</p>
+
+        <p>Choose by the payout path you trust and the coin whose odds you can live with, size the bet as the cost of your power bill, and check the pool&rsquo;s own fee page before you connect &mdash; fees change, and the September 2026 CKPool increase from 1.5% to 2% is a reminder that the number you read last year may not be the number you pay today.</p>
+
+        <p>If you want to run your own numbers first, the free <a href="https://tools.faithmining.net/solo-mining-odds/">Solo Mining Odds Calculator</a> computes your chance of finding a whole block at current difficulty, the <a href="https://tools.faithmining.net/bitcoin-miner-roi/">Faith Mining Bitcoin Miner ROI Calculator</a> prices a machine at current network figures, and the <a href="/blog/what-is-solo-bitcoin-mining">what is solo mining guide</a> explains how solo mining works from the start.</p>
+
+<div class="ad-unit">
+          <div class="ad-label">Advertisement</div>
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-client="ca-pub-4198818748800027"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+
+<p style="font-size:0.85rem;color:var(--text-muted);">Sources: Solo CKPool &mdash; fee, ports, and block history: solo.ckpool.org and mempool.space attribution, via SoloLuck, &ldquo;Best Bitcoin solo mining pool 2026&rdquo; (https://sololuck.io/guide/best-bitcoin-solo-mining-pool, reviewed Nov 8, 2026) and MiningPoolStats, &ldquo;Best Solo Mining Pools 2026&rdquo; (https://miningpoolstats.net/blog/best-solo-mining-pool/); latest block 977,057, Nov 22, 2026: Bitcoin Magazine (https://bitcoinmagazine.com/news/solo-bitcoin-miner-191000-block-reward). Mining Dutch &mdash; BTC and BCH pool pages, read Dec 8, 2026 (https://www.mining-dutch.nl/pools/bitcoin.php and https://www.mining-dutch.nl/pools/bitcoincashnode.php): SOLO fees 1.00% BTC / 0.50% BCH, 15-minute payouts, withdrawal costs 0.00005 BTC / 0.000003 BCH, merged coins, block counts, regional servers and ports. 2Miners &mdash; BTC SOLO guide, updated Nov 29, 2026 (https://2miners.com/blog/how-to-mine-bitcoin-solo-2miners-btc-pool-guide/): 1.5% fee, regional servers and ports, share difficulty notes; launch and minimum payout 0.05 BTC: 2Miners, &ldquo;March 2026 Work Progress&rdquo; (https://2miners.com/blog/march-2026-work-progress-bitcoin-solo-pool-calculator-redesign-and-mobile-app-launch/) and Pool-BTC, &ldquo;2Miners review 2026&rdquo; (https://pool-btc.com/blog/en/2miners-review-2026-fees-payouts-pplns/, checked Oct 22, 2026). Network figures Dec 8, 2026 &mdash; BTC ~$46,900 (Coinbase via Simple Mining, read Dec 8, 2026, https://www.simplemining.io/stats), difficulty 145.09T, hashrate ~989 EH/s (mempool.space via Simple Mining), hashprice ~$21/PH/day (Luxor Hashrate Index via Simple Mining; AsicProfit, Dec 7, 2026: $21.22/PH/day with fees, https://www.asicprofit.com/blog/bitcoin-hashprice-today); average fees per block 0.0419 BTC (Simple Mining). BCH figures Dec 8, 2026 &mdash; price ~$186, hashrate ~4.0 EH/s, difficulty ~551 G (bitinfocharts, https://bitinfocharts.com/bitcoin%20cash/; BackPoW, https://backpow.com/BitcoinCash). Odds, fee-on-a-win, and power-cost figures are the author&rsquo;s own calculations from the stated network figures; the Avalon Q (90 TH/s, ~1,674 W; Eco 53 TH/s, ~850 W) and Avalon Nano 3S (6 TH/s) figures are the manufacturers&rsquo; ratings as used in earlier Faith Mining guides.</p>
+
+              </div>
+
+      <div class="related-section">
+        <h3>More from Faith Mining</h3>
+        
+        <div class="related-grid">
+          <a href="/blog/pool-mining-vs-solo-mining" class="related-card">
+            <h4>Pool Mining vs Solo Mining: Which One Actually Fits a Home Miner?</h4>
+            <p>Steady small payouts or a rare full block — how the two models differ, and what each one costs you in fees and variance.</p>
+          </a>
+          <a href="/blog/what-is-solo-bitcoin-mining" class="related-card">
+            <h4>What Is Solo Bitcoin Mining?</h4>
+            <p>The full-block lottery explained from the start: how solo mining works, what it costs, and what your real odds are.</p>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">© <span id="year"></span> Faith Mining LLC</p>
+      <nav class="footer-links">
+        <a href="/">Home</a>
+        <a href="/#blog">Blog</a>
+        <a href="/about">About</a>
+        <a href="mailto:info@faithmining.net">Contact</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Use</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
