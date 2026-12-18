@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Immersion Cooling at Home: Is It Worth It for a Home Miner? — Faith Mining</title>
+  <meta name="description" content="Immersion cooling promises a silent miner and overclocking headroom. What a single-phase home setup really costs in December 2026, what it risks, and when it is worth it.">
+  <link rel="canonical" href="https://www.faithmining.net/blog/immersion-cooling-home-miner">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4198818748800027" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #0C0C0F; --bg-surface: #141418; --bg-elevated: #1C1C23;
+      --border: rgba(255,255,255,0.06); --border-orange: rgba(247,147,26,0.35);
+      --text: #EDEDF0; --text-secondary: #9292A0; --text-muted: #4A4A5A;
+      --orange: #F7931A; --orange-light: #FFA733; --orange-glow: rgba(247,147,26,0.10);
+      --font: 'Inter', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --radius: 10px; --radius-lg: 14px; --transition: 150ms ease;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    a { color: var(--orange); text-decoration: none; }
+    a:hover { color: var(--orange-light); }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    .prose { max-width: 720px; margin: 0 auto; }
+
+    .site-header { position: sticky; top: 0; z-index: 100; background: rgba(12,12,15,0.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .header-inner { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1rem; color: var(--text); }
+    .logo:hover { color: var(--text); }
+    .logo-mark { width: 30px; height: 30px; background: var(--orange); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #000; font-weight: 800; font-size: 0.9rem; flex-shrink: 0; }
+    .nav-link { font-size: 0.85rem; font-weight: 500; color: var(--text-secondary); transition: color var(--transition); }
+    .nav-link:hover { color: var(--text); }
+
+    .article-hero { padding: 64px 0 48px; text-align: center; position: relative; }
+    .article-hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 900px; height: 400px;
+      background: radial-gradient(ellipse at center top, rgba(247,147,26,0.15) 0%, rgba(247,147,26,0.05) 45%, transparent 70%);
+      pointer-events: none;
+    }
+    .article-eyebrow { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--orange); background: var(--orange-glow); border: 1px solid var(--border-orange); padding: 4px 14px; border-radius: 100px; margin-bottom: 20px; }
+    .article-hero h1 { font-size: clamp(1.8rem, 4.5vw, 2.8rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 20px; max-width: 780px; margin-left: auto; margin-right: auto; }
+    .article-meta { display: flex; align-items: center; justify-content: center; gap: 20px; font-size: 0.82rem; color: var(--text-muted); flex-wrap: wrap; }
+
+    .article-body { padding: 0 0 80px; }
+    .prose h2 { font-size: 1.5rem; font-weight: 700; color: var(--text); letter-spacing: -0.02em; margin: 48px 0 16px; line-height: 1.3; }
+    .prose h3 { font-size: 1.1rem; font-weight: 600; color: var(--text); margin: 32px 0 12px; }
+    .prose p { font-size: 1rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 20px; }
+    .prose p strong { color: var(--text); font-weight: 600; }
+    .prose ul, .prose ol { padding-left: 24px; margin-bottom: 20px; }
+    .prose li { font-size: 1rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 8px; }
+    .prose li strong { color: var(--text); }
+
+    .callout-box { background: var(--bg-surface); border-left: 3px solid var(--orange); border-radius: 0 var(--radius) var(--radius) 0; padding: 20px 24px; margin: 32px 0; }
+    .callout-box p { margin: 0; font-size: 0.95rem; }
+
+    .comparison-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 32px 0; }
+    .comparison-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; }
+    .comparison-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 14px; }
+    .comparison-card.pool h3 { color: #60A5FA; }
+    .comparison-card.solo h3 { color: var(--orange); }
+    .comparison-card ul { padding-left: 16px; }
+    .comparison-card li { font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 8px; line-height: 1.6; }
+
+    .ad-unit { margin: 40px 0; text-align: center; }
+    .ad-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 6px; }
+
+    .cta-box { background: var(--bg-surface); border: 1px solid var(--border-orange); border-radius: var(--radius-lg); padding: 32px; margin: 48px 0; text-align: center; }
+    .cta-box h3 { font-size: 1.15rem; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+    .cta-box p { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 20px; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--orange); color: #000 !important; font-weight: 600; font-size: 0.95rem; padding: 11px 22px; border-radius: var(--radius); transition: background var(--transition); }
+    .btn-primary:hover { background: var(--orange-light); color: #000 !important; }
+
+    .related-section { border-top: 1px solid var(--border); padding: 48px 0; }
+    .related-section h3 { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 20px; }
+    .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .related-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; transition: border-color var(--transition); }
+    .related-card:hover { border-color: var(--border-orange); }
+    .related-card h4 { font-size: 0.95rem; font-weight: 600; color: var(--text); margin-bottom: 6px; line-height: 1.4; }
+    .related-card p { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.6; }
+
+    .site-footer { border-top: 1px solid var(--border); padding: 32px 0; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .footer-copy { font-size: 0.8rem; color: var(--text-muted); }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { font-size: 0.8rem; color: var(--text-muted); transition: color var(--transition); }
+    .footer-links a:hover { color: var(--text-secondary); }
+
+    @media (max-width: 640px) {
+      .article-hero { padding: 48px 0 36px; }
+      .comparison-grid { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+
+    .prose table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 0.88rem; }
+    .prose th { text-align: left; font-weight: 600; color: var(--text); padding: 10px 12px; border-bottom: 1px solid var(--border-orange); }
+    .prose td { color: var(--text-secondary); padding: 10px 12px; border-bottom: 1px solid var(--border); line-height: 1.6; }
+    .prose td strong { color: var(--text); }
+    .prose table code { font-family: var(--font-mono); font-size: 0.82rem; color: var(--text); }
+    @media (max-width: 640px) { .prose table { font-size: 0.78rem; } .prose th, .prose td { padding: 8px 6px; } }
+  .update-note{background:var(--bg-surface);border:1px solid var(--border-orange);border-radius:var(--radius);padding:14px 20px;margin:0 0 28px;font-size:0.9rem;color:var(--text-secondary);}.update-note strong{color:var(--orange);}</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo">
+        <span class="logo-mark">F</span>
+        Faith Mining
+      </a>
+      <nav style="display:flex;gap:24px;align-items:center;">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/#blog" class="nav-link">Blog</a>
+        <a href="/about" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="article-hero">
+    <div class="container">
+      <div class="article-eyebrow">🛢️ Home Mining</div>
+      <h1>Immersion Cooling at Home: Is It Worth It for a Home Miner?</h1>
+      <div class="article-meta">
+        <span>✍️ Chris Johnson — Faith Mining LLC</span>
+        <span>📅 December 15, 2026</span>
+        <span>⏱ 8 min read</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="article-body">
+    <div class="container">
+      <div class="prose">
+
+        <div class="update-note"><strong>Figures updated December 15, 2026.</strong> Market examples in this guide use BTC ~$45,800, network difficulty 134.68 trillion, network hashrate ~987 EH/s, and hashprice ~$22 per PH/s per day &mdash; re-verified at publish time. Market numbers move constantly. Electricity is priced at $0.11/kWh in this guide only as a labeled assumption &mdash; check your own bill. Equipment prices are the listed prices found at publish time, before shipping and tax unless stated, and cost ranges are labeled estimates. Revenue figures are the author&#x27;s calculations at the stated network figures, before pool fees.</div>
+
+        <p>Immersion cooling has a simple sales pitch: take the loudest machine in your house, remove its fans, submerge it in a tank of non-conductive fluid, and get silence plus headroom to overclock. The pitch is not false. A submerged miner really is quiet, and the fluid really does pull heat off the boards better than air.</p>
+
+        <p>The question for a home miner is narrower: what does that silence cost, what new problems come with it, and does the math survive contact with December 2026 hashprice? For most home setups, the honest answer is no. For a specific kind of setup, it can be yes. This guide draws that line with real numbers.</p>
+
+        <h2>What immersion cooling actually is</h2>
+
+        <p>An air-cooled ASIC moves heat in one step: fans blow air across heatsinks, and hot air leaves the machine into your room. An immersion setup moves heat in two steps. The miner sits submerged in a dielectric fluid &mdash; a liquid that does not conduct electricity &mdash; inside a tank. A pump circulates the warm fluid through a heat exchanger or dry cooler, usually a radiator with its own fans, which dumps the heat to the air. The cooled fluid returns to the tank.</p>
+
+        <p>Two things follow from that design, and both matter at home. First, the miner itself has no fans, so the machine is close to silent; what you hear is the pump and the dry cooler. Second, the heat does not disappear. A miner drawing 3.5 kW still produces 3.5 kW of heat, about 11,900 BTU/h. Immersion lets you choose where that heat goes &mdash; an outdoor dry cooler, a garage, a heat-recovery loop &mdash; instead of accepting it wherever the miner sits. If the dry cooler sits in the same room, you have bought an expensive way to heat the same room.</p>
+
+        <h2>Single-phase vs two-phase: only one is a real option now</h2>
+
+        <p><strong>Single-phase</strong> immersion keeps the fluid liquid at all times. The fluid warms up, circulates, cools down, and repeats. This is what nearly every home and small-commercial kit uses, with synthetic hydrocarbon fluids such as Engineered Fluids&#x27; BitCool BC-888, or cheaper mineral oils.</p>
+
+        <p><strong>Two-phase</strong> immersion uses a fluid that boils at chip temperature. The vapor rises, condenses on a coil at the top of a sealed tank, and drips back down. It is elegant and was the high-performance option in data centers, built largely on 3M&#x27;s Novec and Fluorinert fluids.</p>
+
+        <p>That supply chain is gone. 3M announced in December 2022 that it would exit PFAS manufacturing by the end of 2025, last orders for Novec fluids were taken March 31, 2025, and manufacturing ceased at the end of 2025. Replacement two-phase fluids exist, but they are expensive, still PFAS-class chemistry in most cases, and priced for data centers, not garages. If you are pricing immersion for a home in December 2026, you are pricing single-phase. Anyone selling you a two-phase home setup should have to explain where your replacement fluid comes from in three years.</p>
+
+        <h2>What a home setup actually costs</h2>
+
+        <p>The reference point for a single-miner home kit is Fog Hashing&#x27;s C1: a tank with pump and controls plus an external dry cooler, rated at 6 kW of cooling at 35 °C, holding 40 liters of coolant. Listed prices found at publish time were $849 for the tank and dry cooler, or $1,079 with 40 liters of coolant included, before shipping and import costs. Other resellers list the same kit higher, around $1,150. A two-miner version, the C2, was listed at a median of about $1,038 in one December 7, 2026 price check, which tells you how much reseller pricing varies &mdash; get a delivered quote, not a headline price.</p>
+
+        <p>The fluid is the line item people underestimate. A single-miner tank needs roughly 40 to 80 liters depending on tank geometry. Purpose-built synthetic fluid such as BitCool BC-888 is sold in 20-liter pails, and reseller pricing puts it at an estimated $200–$400 per 20 liters, so a 40-liter fill runs an estimated $400–$800 before shipping. Mineral oil is far cheaper per liter, but it has a lower flash point, oxidizes faster, and is the fluid most likely to cause material-compatibility and insurance problems. The cheap fill is not the same product.</p>
+
+        <p>Add the rest of a realistic home install, all as estimates: hoses, fittings, and a spill berm or drip tray sized for the full tank volume ($100–$300), a 240V circuit if you do not already have one where the tank will live (electrician prices vary widely), and your own labor. A fair planning number for one miner, done properly, is <strong>an estimated $1,200–$2,000 all-in</strong> before the miner itself. A DIY build with a stock tank and automotive radiator can come in lower, but then you are the warranty department for every fitting.</p>
+
+        <p>There is also a running cost. The C1&#x27;s pump and controls draw about 140 W. At the labeled assumption of $0.11/kWh, that is about $0.37 a day, or roughly $135 a year, spent on cooling before the miner hashes anything. Air cooling spends that energy on the miner&#x27;s own fans instead, so the comparison is not one-sided &mdash; but the pump runs whether the miner is earning or not.</p>
+
+        <div class="ad-unit">
+          <div class="ad-label">Advertisement</div>
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-client="ca-pub-4198818748800027"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+
+        <h2>Noise and heat: the real benefits, with limits</h2>
+
+        <p>This is where immersion earns its money. A current air-cooled flagship such as the Antminer S21 XP is rated around 75 dB &mdash; vacuum-cleaner territory, running 24 hours a day. The C1 tank is rated at about 50 dB(A), and the miner inside it makes no fan noise at all. That is the difference between a machine that must live in a garage or shed and one that can live in a utility room.</p>
+
+        <p>The catch is the dry cooler. It has fans, and it has to reject every watt the miner produces. Fog Hashing rates its C1 dry cooler at 65 dB(A) at 10 meters, which is not quiet &mdash; it is a noise source you have moved, not removed. The setup works when the cooler can go outside, in a garage, or somewhere its noise and heat do not matter, with hose runs to match. If everything has to stay in one room, immersion buys you much less than the brochure suggests.</p>
+
+        <p>On heat, immersion&#x27;s advantage is control, not elimination. Steady fluid temperatures are gentler on boards than hot, dusty airflow, there is no dust caked into heatsinks, and the heat arrives at one point where you can use it &mdash; warming a workshop or a greenhouse in winter is a legitimate use. In summer, that same heat still needs a path out of the house.</p>
+
+        <h2>Which miners it suits, and which it does not</h2>
+
+        <p>Immersion suits one profile: a full-size, out-of-warranty ASIC &mdash; an S19 or S21 class machine &mdash; that you already own, running somewhere its noise is the binding problem, on power cheap enough that the machine earns its keep.</p>
+
+        <p>It does not suit the miners most home miners actually run. A Bitaxe, an Avalon Nano 3S, or an Avalon Q was designed to be quiet and sip power on a desk or a shelf; submerging one in $400 of fluid to silence fans that were never loud is spending money to solve a problem you do not have. It also does not suit a miner still under warranty, for reasons below, or a renter who cannot cut hose penetrations, place an outdoor cooler, and explain 40 liters of oil to a landlord.</p>
+
+        <p>Factory immersion machines exist &mdash; Bitmain&#x27;s S21 XP Immersion (300 TH/s at 4,050 W) and S23 Immersion (442 TH/s at 5,304 W) are built for tanks and keep their warranty with approved fluids. Note the power draw: those are 240V, dedicated-circuit machines. They are facility hardware that happens to fit in a tank, not home appliances.</p>
+
+        <h2>The risks nobody puts in the listing</h2>
+
+        <p><strong>Warranty.</strong> Submerging an air-cooled miner voids the manufacturer&#x27;s warranty. Resellers of air-cooled Antminers state this plainly, and fluid residue on boards is effectively impossible to remove completely, which also cuts resale value &mdash; a buyer can tell. Treat immersion of an air-cooled unit as a one-way door.</p>
+
+        <p><strong>Leaks and weight.</strong> Forty liters of fluid weighs roughly 34 kg before the 25 kg tank and the miner. Every fitting is a potential slow leak, and a fast leak is 40 liters of oil on your floor. Spill containment sized for the full volume is not optional, and neither is checking fittings on a schedule.</p>
+
+        <p><strong>Fluid maintenance.</strong> Single-phase fluid oxidizes and picks up contamination over time. It needs periodic testing and filtering, top-ups for what clings to boards you pull for repair, and eventual replacement and proper disposal. Budget for it as a consumable with a multi-year life, not a one-time purchase.</p>
+
+        <p><strong>Repairs get messy.</strong> Swapping a hashboard means pulling a dripping, oil-coated machine, draining it, and cleaning it before anyone will work on it. Some repair shops will not accept immersed hardware at all. Ask before you submerge, not after a board dies.</p>
+
+        <p><strong>Firmware and fans.</strong> The miner expects its fans. Removing them usually means aftermarket firmware or fan spoofers, with their own fees and warranty implications, stacked on top of the immersion decision.</p>
+
+        <h2>The December 2026 math</h2>
+
+        <p>Here is the part that decides it. At hashprice of about $22 per PH/s per day, a 200 TH/s miner earns about $4.40 a day before pool fees. If that miner draws 3.5 kW, its power at the labeled $0.11/kWh assumption costs about $9.24 a day. That machine loses money on air, and immersion does not change its revenue &mdash; it adds an estimated $1,200–$2,000 of equipment and 140 W of pump load to a losing operation.</p>
+
+        <p>Overclocking is the usual counter-argument: immersion headroom lets you push hashrate up. A 20% overclock on that 200 TH/s machine adds 40 TH/s, worth about $0.88 a day at current hashprice, while power draw climbs faster than hashrate because efficiency worsens as you push. At December 2026 numbers, overclocking a home miner buys revenue at a loss unless your power is far cheaper than $0.11/kWh. The tank cannot fix hashprice.</p>
+
+        <p>So immersion at home is not an investment that pays back in mining revenue. It is a purchase of quiet and heat control. Price it that way: is moving one loud miner indoors, or keeping it running through a noise complaint, worth an estimated $1,200–$2,000 plus fluid upkeep to you? Sometimes the answer is honestly yes &mdash; a miner that has to shut down earns nothing, and a garage you cannot use in summer is a real constraint. But compare against the cheaper ways to buy quiet first: underclocking the miner, a silencer box, relocating it to a shed or garage, or replacing it with a purpose-built quiet home miner. All four cost less than a tank.</p>
+
+        <h2>The bottom line</h2>
+
+        <p>Immersion cooling works, and single-phase kits like the Fog Hashing C1 have made it genuinely available to a home miner for roughly $850–$1,150 before fluid, shipping, and install costs. What it buys is silence at the miner and control over where the heat goes. What it costs is an estimated $1,200–$2,000 all-in for one machine, a voided warranty on any air-cooled unit you submerge, fluid maintenance, leak risk, and messy repairs &mdash; while the dry cooler still makes noise somewhere and the heat still has to leave the house.</p>
+
+        <p>At hashprice near $22 per PH/s per day, no cooling method makes a full-size ASIC profitable at $0.11/kWh, and overclocking headroom does not change that. Immersion is worth it at home only when noise or heat placement is the thing stopping an otherwise worthwhile, out-of-warranty miner from running, and you have a place for the dry cooler and spill containment. For everyone else, the quiet home miners already on the market, or a better location for the loud one, solve the same problem for less.</p>
+
+        <p>Before you price a tank, run your machine&#x27;s numbers at current figures with the free <a href="https://tools.faithmining.net/bitcoin-miner-roi/">Faith Mining Bitcoin Miner ROI Calculator</a>, and read the <a href="/blog/home-bitcoin-mining-noise-heat-management">noise and heat management guide</a> for the cheaper ways to quiet a miner down.</p>
+
+        <div class="ad-unit">
+          <div class="ad-label">Advertisement</div>
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-client="ca-pub-4198818748800027"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+
+        <p style="font-size:0.85rem;color:var(--text-muted);">Sources: Fog Hashing C1 kit pricing, coolant volume, noise and power ratings &mdash; NHASH product listing, read Dec 15, 2026 (https://nhash.net/products/fog-hashing-immersion-cooling-kit-c1) and AsicProfit, &quot;Immersion Cooling for ASIC Miners,&quot; Dec 7, 2026 prices (https://www.asicprofit.com/blog/immersion-cooling-asic-miners); S21 XP air-cooled noise rating 75 dB &mdash; AsicProfit, same guide. BitCool BC-888 container sizes and reseller price range &mdash; D-Central immersion guides (https://d-central.tech/immersion-cooling-home-guide/). 3M PFAS exit and Novec discontinuation &mdash; 3M press release, Dec 20, 2022 (https://news.3m.com/2022-12-20-3M-to-Exit-PFAS-Manufacturing-by-the-End-of-2025) and Best Technology phase-out notice (https://www.besttechnologyinc.com/3m-novec-engineered-fluids-solvents/3m-novec-hfe-engineered-fluids-replacements-and-pfas-phase-out/). Factory immersion models and warranty terms &mdash; Bull Miners, &quot;ASIC Immersion Cooling 2026&quot; (https://bullminers.eu/asic-immersion-cooling-2026-guide/); air-cooled warranty voided by immersion &mdash; Altair Technology S21 XP listing (https://altairtech.io/product/bitmain-antminer-s21-xp/). Network figures Dec 15, 2026 &mdash; BTC ~$45,800, difficulty 134.68T, hashrate ~987 EH/s, hashprice ~$22/PH/day (Firsthand Bitcoin daily data, Dec 15, 2026, https://firsthandbitcoin.com/data/today; Luxor Hashrate Index via Altcoin Buzz, Dec 14, 2026). Revenue, power-cost, and pump-cost figures are the author&#x27;s calculations from the stated figures.</p>
+
+              </div>
+
+      <div class="related-section">
+        <h3>More from Faith Mining</h3>
+        <div class="related-grid">
+          <a href="/blog/home-bitcoin-mining-noise-heat-management" class="related-card">
+            <h4>Home Bitcoin Mining Noise and Heat Management</h4>
+            <p>The cheaper ways to quiet a miner and move its heat, before you price a tank of dielectric fluid.</p>
+          </a>
+          <a href="/blog/choosing-a-home-miner-2026" class="related-card">
+            <h4>Choosing a Home Miner in 2026</h4>
+            <p>Purpose-built quiet miners compared — often the simpler answer to a noise problem.</p>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">© <span id="year"></span> Faith Mining LLC</p>
+      <nav class="footer-links">
+        <a href="/">Home</a>
+        <a href="/#blog">Blog</a>
+        <a href="/about">About</a>
+        <a href="mailto:info@faithmining.net">Contact</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Use</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

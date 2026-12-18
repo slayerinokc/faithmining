@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Read Your Pool Dashboard: Hashrate, Shares, Luck, and What the Numbers Mean — Faith Mining</title>
+  <meta name="description" content="Reported vs effective hashrate, accepted, stale and rejected shares, vardiff, pool luck, and payout thresholds — what each dashboard number means and which ones to watch.">
+  <link rel="canonical" href="https://www.faithmining.net/blog/reading-pool-dashboard">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4198818748800027" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #0C0C0F; --bg-surface: #141418; --bg-elevated: #1C1C23;
+      --border: rgba(255,255,255,0.06); --border-orange: rgba(247,147,26,0.35);
+      --text: #EDEDF0; --text-secondary: #9292A0; --text-muted: #4A4A5A;
+      --orange: #F7931A; --orange-light: #FFA733; --orange-glow: rgba(247,147,26,0.10);
+      --font: 'Inter', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --radius: 10px; --radius-lg: 14px; --transition: 150ms ease;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    a { color: var(--orange); text-decoration: none; }
+    a:hover { color: var(--orange-light); }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    .prose { max-width: 720px; margin: 0 auto; }
+
+    .site-header { position: sticky; top: 0; z-index: 100; background: rgba(12,12,15,0.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .header-inner { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1rem; color: var(--text); }
+    .logo:hover { color: var(--text); }
+    .logo-mark { width: 30px; height: 30px; background: var(--orange); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #000; font-weight: 800; font-size: 0.9rem; flex-shrink: 0; }
+    .nav-link { font-size: 0.85rem; font-weight: 500; color: var(--text-secondary); transition: color var(--transition); }
+    .nav-link:hover { color: var(--text); }
+
+    .article-hero { padding: 64px 0 48px; text-align: center; position: relative; }
+    .article-hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 900px; height: 400px;
+      background: radial-gradient(ellipse at center top, rgba(247,147,26,0.15) 0%, rgba(247,147,26,0.05) 45%, transparent 70%);
+      pointer-events: none;
+    }
+    .article-eyebrow { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--orange); background: var(--orange-glow); border: 1px solid var(--border-orange); padding: 4px 14px; border-radius: 100px; margin-bottom: 20px; }
+    .article-hero h1 { font-size: clamp(1.8rem, 4.5vw, 2.8rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 20px; max-width: 780px; margin-left: auto; margin-right: auto; }
+    .article-meta { display: flex; align-items: center; justify-content: center; gap: 20px; font-size: 0.82rem; color: var(--text-muted); flex-wrap: wrap; }
+
+    .article-body { padding: 0 0 80px; }
+    .prose h2 { font-size: 1.5rem; font-weight: 700; color: var(--text); letter-spacing: -0.02em; margin: 48px 0 16px; line-height: 1.3; }
+    .prose h3 { font-size: 1.1rem; font-weight: 600; color: var(--text); margin: 32px 0 12px; }
+    .prose p { font-size: 1rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 20px; }
+    .prose p strong { color: var(--text); font-weight: 600; }
+    .prose ul, .prose ol { padding-left: 24px; margin-bottom: 20px; }
+    .prose li { font-size: 1rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 8px; }
+    .prose li strong { color: var(--text); }
+
+    .callout-box { background: var(--bg-surface); border-left: 3px solid var(--orange); border-radius: 0 var(--radius) var(--radius) 0; padding: 20px 24px; margin: 32px 0; }
+    .callout-box p { margin: 0; font-size: 0.95rem; }
+
+    .comparison-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 32px 0; }
+    .comparison-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; }
+    .comparison-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 14px; }
+    .comparison-card.pool h3 { color: #60A5FA; }
+    .comparison-card.solo h3 { color: var(--orange); }
+    .comparison-card ul { padding-left: 16px; }
+    .comparison-card li { font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 8px; line-height: 1.6; }
+
+    .ad-unit { margin: 40px 0; text-align: center; }
+    .ad-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 6px; }
+
+    .cta-box { background: var(--bg-surface); border: 1px solid var(--border-orange); border-radius: var(--radius-lg); padding: 32px; margin: 48px 0; text-align: center; }
+    .cta-box h3 { font-size: 1.15rem; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+    .cta-box p { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 20px; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--orange); color: #000 !important; font-weight: 600; font-size: 0.95rem; padding: 11px 22px; border-radius: var(--radius); transition: background var(--transition); }
+    .btn-primary:hover { background: var(--orange-light); color: #000 !important; }
+
+    .related-section { border-top: 1px solid var(--border); padding: 48px 0; }
+    .related-section h3 { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 20px; }
+    .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .related-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; transition: border-color var(--transition); }
+    .related-card:hover { border-color: var(--border-orange); }
+    .related-card h4 { font-size: 0.95rem; font-weight: 600; color: var(--text); margin-bottom: 6px; line-height: 1.4; }
+    .related-card p { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.6; }
+
+    .site-footer { border-top: 1px solid var(--border); padding: 32px 0; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .footer-copy { font-size: 0.8rem; color: var(--text-muted); }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { font-size: 0.8rem; color: var(--text-muted); transition: color var(--transition); }
+    .footer-links a:hover { color: var(--text-secondary); }
+
+    @media (max-width: 640px) {
+      .article-hero { padding: 48px 0 36px; }
+      .comparison-grid { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+
+    .prose table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 0.88rem; }
+    .prose th { text-align: left; font-weight: 600; color: var(--text); padding: 10px 12px; border-bottom: 1px solid var(--border-orange); }
+    .prose td { color: var(--text-secondary); padding: 10px 12px; border-bottom: 1px solid var(--border); line-height: 1.6; }
+    .prose td strong { color: var(--text); }
+    .prose table code { font-family: var(--font-mono); font-size: 0.82rem; color: var(--text); }
+    @media (max-width: 640px) { .prose table { font-size: 0.78rem; } .prose th, .prose td { padding: 8px 6px; } }
+  .update-note{background:var(--bg-surface);border:1px solid var(--border-orange);border-radius:var(--radius);padding:14px 20px;margin:0 0 28px;font-size:0.9rem;color:var(--text-secondary);}.update-note strong{color:var(--orange);}</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo">
+        <span class="logo-mark">F</span>
+        Faith Mining
+      </a>
+      <nav style="display:flex;gap:24px;align-items:center;">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/#blog" class="nav-link">Blog</a>
+        <a href="/about" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="article-hero">
+    <div class="container">
+      <div class="article-eyebrow">📊 Home Mining</div>
+      <h1>How to Read Your Pool Dashboard: Hashrate, Shares, Luck, and What the Numbers Mean</h1>
+      <div class="article-meta">
+        <span>✍️ Chris Johnson — Faith Mining LLC</span>
+        <span>📅 December 18, 2026</span>
+        <span>⏱ 7 min read</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="article-body">
+    <div class="container">
+      <div class="prose">
+
+        <div class="update-note"><strong>Figures updated December 18, 2026.</strong> Market examples in this guide use BTC ~$44,300, network difficulty 134.68 trillion, network hashrate ~985 EH/s, and hashprice ~$21 per PH/s per day &mdash; re-verified at publish time. Market numbers move constantly. Electricity is priced at $0.11/kWh in this guide only as a labeled assumption &mdash; check your own bill. Worked examples are the author&#x27;s calculations from the stated figures and are labeled as examples, not measurements from any specific pool account. Revenue figures are before pool fees unless stated.</div>
+
+        <p>Every mining pool dashboard shows roughly the same numbers: a hashrate, a share count, a luck percentage, a pending balance, and a payout history. Almost every argument a home miner has with a pool &mdash; &quot;my miner says 100 TH/s but the pool says 87,&quot; &quot;luck is 62%, is this pool stealing from me,&quot; &quot;where did my payout go&quot; &mdash; comes from reading those numbers as if they were all measured the same way. They are not. Some are measured by your miner, some are estimated by the pool from samples, and some are pure statistics that only mean anything over long windows.</p>
+
+        <p>This guide walks through each number, what actually produces it, and which ones are worth watching. The short version: judge your setup on the 24-hour effective hashrate and the payout history, and treat everything with a shorter window as weather, not climate.</p>
+
+        <h2>Reported vs effective hashrate: two different measurements</h2>
+
+        <p>Your miner&#x27;s own status page shows <strong>reported hashrate</strong> &mdash; what the machine calculates from its chips, clocks, and hardware errors. It updates every few seconds and is usually smooth. It is also, from the pool&#x27;s point of view, just a claim. The pool cannot see your chips. All it sees is the shares you submit.</p>
+
+        <p>So the pool computes <strong>effective hashrate</strong> (some dashboards call it calculated or pool hashrate) from those shares:</p>
+
+        <div class="callout-box"><p>effective hashrate = accepted shares × share difficulty × 2³² ÷ seconds in the window</p></div>
+
+        <p>That formula is exact arithmetic on a random sample. Shares arrive at random intervals, so over a 5- or 10-minute window the count can easily land 10–20% above or below the average even when the miner never changed speed. The shorter the window and the smaller the miner, the wilder the swing. A 5 TH/s home miner submitting a share every few minutes can show an effective hashrate of zero for one window and double its real speed the next, with nothing wrong at all.</p>
+
+        <p>This is why dashboards show several windows &mdash; typically a live or 10–15 minute figure, a 1-hour average, and a 24-hour average. The live figure tells you the miner is alive. The 24-hour figure is the one to compare against the miner&#x27;s reported hashrate. Over a full day, the two should land within a few percent of each other. A persistent gap bigger than that, day after day, means work is being lost between the miner and the pool &mdash; stale and rejected shares, downtime you did not notice, or a connection that drops and reconnects.</p>
+
+        <p>One more consequence that surprises people: <strong>you are paid on effective hashrate, not reported hashrate.</strong> Every pool pays for accepted shares. If your miner reports 100 TH/s but only 95 TH/s worth of shares get accepted over a day, you earn on 95. At hashprice near $21 per PH/s per day, 100 TH/s earns about $2.10 a day before pool fees, so a steady 5% gap costs about $0.11 a day &mdash; small at home scale, but it is the same percentage at any scale, and it is usually fixable.</p>
+
+        <h2>Shares: accepted, stale, and rejected</h2>
+
+        <p>A share is a hash that meets the pool&#x27;s easier target &mdash; proof you are doing work, submitted far more often than anyone finds a block. Each share is judged one of three ways:</p>
+
+        <ul>
+          <li><strong>Accepted.</strong> Valid and on time. Counts toward your payout and your effective hashrate. On a healthy setup this should be about 98–99% or more of everything you submit.</li>
+          <li><strong>Stale.</strong> The work was valid, but it arrived after the pool had moved on to a new job &mdash; usually because a new block appeared on the network and every miner got fresh work. Stale shares earn nothing. A small rate, well under 1%, is normal; every block change strands a few shares in flight. A rising stale rate points at network latency: a distant pool server, a congested or unstable connection, or Wi-Fi where a cable should be.</li>
+          <li><strong>Rejected.</strong> The share itself was invalid &mdash; wrong job, duplicate submission, or a hash that does not meet the target it claims. Rejected shares also earn nothing. Well under 1% is healthy. A high or climbing rejected rate points at the miner: overclocking past stability, overheating boards, failing hardware, or wrong configuration.</li>
+        </ul>
+
+        <p>The distinction matters because the fixes are different. Stale is mostly a network problem; rejected is mostly a miner problem. If your dashboard lumps them into one &quot;rejected&quot; number, check whether the pool breaks them out somewhere before you start changing hardware settings for what is actually a latency issue.</p>
+
+
+        <div class="ad-unit">
+          <div class="ad-label">Advertisement</div>
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-client="ca-pub-4198818748800027"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+
+        <h2>Share difficulty and vardiff: why your share count looks strange</h2>
+
+        <p><strong>Share difficulty</strong> sets how hard each share is &mdash; how far below the pool&#x27;s target a hash has to land to count. A share at difficulty 1 takes about 4.29 billion hashes (2³²) on average. Raise the share difficulty to 65,536 and each share takes about 65,536 times that many hashes, so shares arrive 65,536 times less often, but each one is worth 65,536 times as much work.</p>
+
+        <p>Pools set this automatically with <strong>vardiff</strong> (variable difficulty): the pool watches how fast you submit and adjusts your share difficulty until you are sending a steady stream &mdash; commonly a share every few seconds. A Bitaxe and a 200 TH/s ASIC on the same pool will have wildly different share difficulties and similar share rates. That is by design.</p>
+
+        <p>Two things follow. First, <strong>share count alone means nothing.</strong> Ten thousand shares at one difficulty can be less work than a hundred shares at another. Compare miners by effective hashrate, never by raw share counts. Second, vardiff does not change your chance of finding a block or your expected earnings. Every hash your miner computes is still checked against the network difficulty &mdash; at 134.68 trillion right now &mdash; whether it becomes a share or not. Vardiff only changes how often you report in. When a dashboard shows your share difficulty jumping around after a restart, that is the pool re-calibrating, not a problem.</p>
+
+        <p>Solo dashboards add one more number here: <strong>best share</strong>, the highest-difficulty share your miner has submitted. It is a measure of how close you came &mdash; a share whose difficulty meets or exceeds the network difficulty is a block. Best share is interesting, but it is a record of past luck, not progress toward a block. Every hash is independent; a best share of 50 billion does not make the next block any closer.</p>
+
+        <h2>Luck percentage: the most misread number on the page</h2>
+
+        <p><strong>Pool luck</strong> compares what the pool found with what its hashrate should have found. The common convention is:</p>
+
+        <div class="callout-box"><p>luck = blocks found ÷ blocks expected × 100%</p></div>
+
+        <p>100% means exactly as expected. 120% means the pool found a fifth more blocks than its hashrate predicts; 80% means a fifth fewer. Before reading anything into the number, check which convention your pool uses &mdash; some display the inverse, often labeled <strong>effort</strong>, where below 100% is good (the block came after less work than expected) and above 100% is bad. Mixing the two up is the most common dashboard misreading there is.</p>
+
+        <p>The deeper point is how much luck is supposed to swing. Block finding is a Poisson process: if a pool is expected to find λ blocks in a window, the standard deviation of the count is √λ, so the standard deviation of luck is 100 ÷ √λ percent. Run the examples:</p>
+
+        <ul>
+          <li>A pool expected to find 10 blocks a day has a daily luck standard deviation of about 32%. A day at 65% luck or 135% luck is unremarkable &mdash; it is within about one standard deviation of normal.</li>
+          <li>The same pool over 30 days expects about 300 blocks, so the standard deviation shrinks to about 6%. A month at 85% luck is now genuinely unusual.</li>
+          <li>A small pool expected to find 1 block a day has a daily luck standard deviation of 100%. Days with no block at all, and days at 300% luck, are both normal.</li>
+        </ul>
+
+        <p>So a short-window luck number mostly tells you the size of the window, not the quality of the pool. Luck also does not &quot;even out&quot; by owing you anything &mdash; past bad luck does not raise the chance of the next block. It averages toward 100% over long windows simply because the swings get smaller relative to the total, the same way a coin&#x27;s heads percentage settles down over thousands of flips without the coin remembering anything.</p>
+
+        <p>Whether luck touches your payout at all depends on the payout scheme. On PPS-style schemes (pay per share, including FPPS), the pool pays you for accepted shares at a rate based on expected value, and the pool absorbs the luck swings. On PPLNS, you are paid from blocks the pool actually finds, so a lucky month pays more and an unlucky month pays less, and switching pools mid-slump does not recover anything &mdash; it just restarts your share window somewhere else. Either way, judging a pool by a week of luck is judging noise.</p>
+
+        <h2>Pending balance and payout history: where the money actually is</h2>
+
+        <p>The money side of the dashboard has three numbers that get confused with each other:</p>
+
+        <ul>
+          <li><strong>Pending (or unpaid) balance</strong> is what the pool owes you that has not been sent yet. It grows as shares are credited and drops to near zero when a payout goes out. On PPLNS pools, some of the pending amount may be tied to blocks still maturing &mdash; a found block&#x27;s coinbase cannot be spent for 100 confirmations, roughly 17 hours at the 10-minute target, and pools pass that wait through in different ways.</li>
+          <li><strong>Payout threshold</strong> is the minimum balance that triggers a payout. Below it, your balance just sits. At home hashrate this is the number that decides whether you see money weekly or quarterly: at about $2.10 a day for 100 TH/s before fees, a 0.001 BTC threshold (about $44 at current prices) takes roughly three weeks to reach, while a small 5 TH/s miner earning about $0.11 a day would need over a year. Check the threshold before pointing a small miner at a pool, not after.</li>
+          <li><strong>Payout history</strong> is the record of what was actually sent, usually with dates, amounts, and transaction IDs. This is the ground truth. If the pending balance and the payout history disagree with what you expected, the history &mdash; and the transaction on-chain &mdash; is what happened.</li>
+        </ul>
+
+        <p>Also check what comes off the top: the pool fee percentage, and whether the payout transaction fee is paid by the pool or deducted from your amount. On small payouts, a deducted network fee can be a meaningful percentage, which is another reason thresholds and payout frequency matter more at home scale than the headline pool fee does. Solo pools work differently again &mdash; some pay the block reward directly in the coinbase transaction, others credit a site balance first &mdash; which is covered in the solo pools comparison guide linked below.</p>
+
+
+        <div class="ad-unit">
+          <div class="ad-label">Advertisement</div>
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-client="ca-pub-4198818748800027"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+
+        <h2>Worker-level vs account-level views</h2>
+
+        <p>Most pools let you name each miner as a separate <strong>worker</strong> (usually <code>username.workername</code> in the miner&#x27;s pool settings), and the dashboard then shows both an account total and a per-worker breakdown. Use them for different jobs:</p>
+
+        <ul>
+          <li><strong>Account view</strong> is for money: total effective hashrate, pending balance, payouts. This is the number that should roughly match the sum of your miners&#x27; reported hashrates over 24 hours.</li>
+          <li><strong>Worker view</strong> is for diagnosis: which miner is offline, which one has a climbing rejected rate, which one&#x27;s effective hashrate sagged after a firmware change. The <strong>last share time</strong> per worker is the fastest offline check there is &mdash; if one worker&#x27;s last share was three hours ago and the account total still looks fine, you have a dead miner hiding inside a healthy-looking total.</li>
+        </ul>
+
+        <p>Name workers after the physical machine and location, not &quot;worker1,&quot; and give every miner its own name even if you only have two. The day something goes wrong, the worker page is where you will find it, and &quot;which one is rig2&quot; is a question you do not want to answer by unplugging things.</p>
+
+        <h2>A five-minute dashboard routine</h2>
+
+        <p>You do not need to watch the dashboard. A weekly check covers it:</p>
+
+        <ol>
+          <li><strong>24-hour effective hashrate</strong> vs the sum of reported hashrates. Within a few percent: fine. A growing gap: look for downtime, stale, or rejected shares.</li>
+          <li><strong>Stale + rejected rate.</strong> Together, roughly 1–2% or less is healthy. Stale climbing means network; rejected climbing means miner.</li>
+          <li><strong>Last share time per worker.</strong> Anything stale by more than a few minutes is offline, whatever the account total says.</li>
+          <li><strong>Pending balance vs threshold.</strong> Confirm payouts are actually triggering, and check the payout history against your wallet.</li>
+          <li><strong>Luck: glance, then ignore it</strong> unless you are looking at a month or more on a PPLNS pool. Short-window luck is not a decision input.</li>
+        </ol>
+
+        <h2>The bottom line</h2>
+
+        <p>A pool dashboard is three instruments sharing one page: a sample-based estimate of your hashrate, a statistics display that only settles down over long windows, and a ledger. Reported hashrate is your miner&#x27;s claim; effective hashrate over 24 hours is what you are paid on, and the gap between them &mdash; stale shares, rejected shares, silent downtime &mdash; is where lost earnings hide. Share difficulty and vardiff change how often you report, never what you earn. Luck swings of 50% or more are normal on short windows and say nothing about whether a pool is honest. And the payout history, not the pending balance, is the record of what you actually received.</p>
+
+        <p>Watch the 24-hour effective hashrate, the stale and rejected rates, each worker&#x27;s last share time, and the payout ledger. Ignore the live hashrate and the daily luck number. That is most of reading a pool dashboard, and it takes five minutes a week.</p>
+
+        <p>To sanity-check what your effective hashrate should earn at current figures, run it through the free <a href="https://tools.faithmining.net/bitcoin-miner-roi/">Faith Mining Bitcoin Miner ROI Calculator</a>, and if you mine solo, the <a href="/blog/solo-mining-pools-compared">solo mining pools comparison</a> covers how payout mechanics differ when there is no pool splitting the reward.</p>
+
+
+        <div class="ad-unit">
+          <div class="ad-label">Advertisement</div>
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-client="ca-pub-4198818748800027"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+
+        <p style="font-size:0.85rem;color:var(--text-muted);">Sources: Reported vs effective hashrate, share types, and healthy stale/rejected levels &mdash; OneMiners, &quot;Accepted, Stale and Rejected Shares Explained,&quot; Nov 17, 2026 (https://oneminers.com/blogs/news/accepted-stale-rejected-shares-mining-pool-dashboard-explained) and Flash, &quot;Why Is Pool Hashrate Lower Than Miner Hashrate?,&quot; Nov 28, 2026 (https://paywithflash.com/blog/pool-hashrate-lower-than-miner-hashrate.html). Share difficulty, vardiff, and best share &mdash; SoloPool.eu glossary, updated Dec 16, 2026 (https://solopool.eu/glossary); Braiins pool guide on shares and luck (https://www.bitocn.com/blog/bitcoin-mining-pools-luck-shares-estimated-hashrate.html). Luck and effort definitions and variance &mdash; AsicProfit, &quot;Pool Luck Explained,&quot; Dec 2026 (https://www.asicprofit.com/blog/pool-luck-explained). Network figures Dec 18, 2026 &mdash; BTC ~$44,300, difficulty 134.68T, hashrate ~985 EH/s, hashprice ~$21/PH/day (Firsthand Bitcoin daily data, Dec 18, 2026, https://firsthandbitcoin.com/data/today; JouleMath hashprice, Dec 18, 2026, https://joulemath.com/hashprice/). Worked examples are the author&#x27;s calculations from the stated figures.</p>
+
+              </div>
+
+      <div class="related-section">
+        <h3>More from Faith Mining</h3>
+        <div class="related-grid">
+          <a href="/blog/solo-mining-pools-compared" class="related-card">
+            <h4>Solo Mining Pools Compared: CKPool, Mining Dutch, and 2Miners Solo</h4>
+            <p>Fees, payout mechanics, and what actually happens when a solo miner hits a block.</p>
+          </a>
+          <a href="/blog/hashprice-explained" class="related-card">
+            <h4>Hashprice Explained: The One Number That Tells You What Your Miner Earns</h4>
+            <p>The single figure that turns your effective hashrate into expected daily revenue.</p>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">© <span id="year"></span> Faith Mining LLC</p>
+      <nav class="footer-links">
+        <a href="/">Home</a>
+        <a href="/#blog">Blog</a>
+        <a href="/about">About</a>
+        <a href="mailto:info@faithmining.net">Contact</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Use</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

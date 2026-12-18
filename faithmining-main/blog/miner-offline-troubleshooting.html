@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Miner Went Offline: A Troubleshooting Checklist That Actually Finds the Problem — Faith Mining</title>
+  <meta name="description" content="Most offline miners are a tripped breaker, a bad cable, a DHCP lease, or a typo in the pool settings — not a dead machine. Work the checklist in order: power, network, pool, heat, kernel log, firmware.">
+  <link rel="canonical" href="https://www.faithmining.net/blog/miner-offline-troubleshooting">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4198818748800027" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #0C0C0F; --bg-surface: #141418; --bg-elevated: #1C1C23;
+      --border: rgba(255,255,255,0.06); --border-orange: rgba(247,147,26,0.35);
+      --text: #EDEDF0; --text-secondary: #9292A0; --text-muted: #4A4A5A;
+      --orange: #F7931A; --orange-light: #FFA733; --orange-glow: rgba(247,147,26,0.10);
+      --font: 'Inter', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --radius: 10px; --radius-lg: 14px; --transition: 150ms ease;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    a { color: var(--orange); text-decoration: none; }
+    a:hover { color: var(--orange-light); }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    .prose { max-width: 720px; margin: 0 auto; }
+
+    .site-header { position: sticky; top: 0; z-index: 100; background: rgba(12,12,15,0.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .header-inner { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1rem; color: var(--text); }
+    .logo:hover { color: var(--text); }
+    .logo-mark { width: 30px; height: 30px; background: var(--orange); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #000; font-weight: 800; font-size: 0.9rem; flex-shrink: 0; }
+    .nav-link { font-size: 0.85rem; font-weight: 500; color: var(--text-secondary); transition: color var(--transition); }
+    .nav-link:hover { color: var(--text); }
+
+    .article-hero { padding: 64px 0 48px; text-align: center; position: relative; }
+    .article-hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 900px; height: 400px;
+      background: radial-gradient(ellipse at center top, rgba(247,147,26,0.15) 0%, rgba(247,147,26,0.05) 45%, transparent 70%);
+      pointer-events: none;
+    }
+    .article-eyebrow { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--orange); background: var(--orange-glow); border: 1px solid var(--border-orange); padding: 4px 14px; border-radius: 100px; margin-bottom: 20px; }
+    .article-hero h1 { font-size: clamp(1.8rem, 4.5vw, 2.8rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 20px; max-width: 780px; margin-left: auto; margin-right: auto; }
+    .article-meta { display: flex; align-items: center; justify-content: center; gap: 20px; font-size: 0.82rem; color: var(--text-muted); flex-wrap: wrap; }
+
+    .article-body { padding: 0 0 80px; }
+    .prose h2 { font-size: 1.5rem; font-weight: 700; color: var(--text); letter-spacing: -0.02em; margin: 48px 0 16px; line-height: 1.3; }
+    .prose h3 { font-size: 1.1rem; font-weight: 600; color: var(--text); margin: 32px 0 12px; }
+    .prose p { font-size: 1rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 20px; }
+    .prose p strong { color: var(--text); font-weight: 600; }
+    .prose ul, .prose ol { padding-left: 24px; margin-bottom: 20px; }
+    .prose li { font-size: 1rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 8px; }
+    .prose li strong { color: var(--text); }
+
+    .callout-box { background: var(--bg-surface); border-left: 3px solid var(--orange); border-radius: 0 var(--radius) var(--radius) 0; padding: 20px 24px; margin: 32px 0; }
+    .callout-box p { margin: 0; font-size: 0.95rem; }
+
+    .comparison-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 32px 0; }
+    .comparison-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; }
+    .comparison-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 14px; }
+    .comparison-card.pool h3 { color: #60A5FA; }
+    .comparison-card.solo h3 { color: var(--orange); }
+    .comparison-card ul { padding-left: 16px; }
+    .comparison-card li { font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 8px; line-height: 1.6; }
+
+    .ad-unit { margin: 40px 0; text-align: center; }
+    .ad-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 6px; }
+
+    .cta-box { background: var(--bg-surface); border: 1px solid var(--border-orange); border-radius: var(--radius-lg); padding: 32px; margin: 48px 0; text-align: center; }
+    .cta-box h3 { font-size: 1.15rem; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+    .cta-box p { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 20px; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--orange); color: #000 !important; font-weight: 600; font-size: 0.95rem; padding: 11px 22px; border-radius: var(--radius); transition: background var(--transition); }
+    .btn-primary:hover { background: var(--orange-light); color: #000 !important; }
+
+    .related-section { border-top: 1px solid var(--border); padding: 48px 0; }
+    .related-section h3 { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 20px; }
+    .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .related-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; transition: border-color var(--transition); }
+    .related-card:hover { border-color: var(--border-orange); }
+    .related-card h4 { font-size: 0.95rem; font-weight: 600; color: var(--text); margin-bottom: 6px; line-height: 1.4; }
+    .related-card p { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.6; }
+
+    .site-footer { border-top: 1px solid var(--border); padding: 32px 0; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .footer-copy { font-size: 0.8rem; color: var(--text-muted); }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { font-size: 0.8rem; color: var(--text-muted); transition: color var(--transition); }
+    .footer-links a:hover { color: var(--text-secondary); }
+
+    @media (max-width: 640px) {
+      .article-hero { padding: 48px 0 36px; }
+      .comparison-grid { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+
+    .prose table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 0.88rem; }
+    .prose th { text-align: left; font-weight: 600; color: var(--text); padding: 10px 12px; border-bottom: 1px solid var(--border-orange); }
+    .prose td { color: var(--text-secondary); padding: 10px 12px; border-bottom: 1px solid var(--border); line-height: 1.6; }
+    .prose td strong { color: var(--text); }
+    .prose table code { font-family: var(--font-mono); font-size: 0.82rem; color: var(--text); }
+    @media (max-width: 640px) { .prose table { font-size: 0.78rem; } .prose th, .prose td { padding: 8px 6px; } }
+  .update-note{background:var(--bg-surface);border:1px solid var(--border-orange);border-radius:var(--radius);padding:14px 20px;margin:0 0 28px;font-size:0.9rem;color:var(--text-secondary);}.update-note strong{color:var(--orange);}</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo">
+        <span class="logo-mark">F</span>
+        Faith Mining
+      </a>
+      <nav style="display:flex;gap:24px;align-items:center;">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/#blog" class="nav-link">Blog</a>
+        <a href="/about" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="article-hero">
+    <div class="container">
+      <div class="article-eyebrow">🔧 Troubleshooting</div>
+      <h1>Your Miner Went Offline: A Troubleshooting Checklist That Actually Finds the Problem</h1>
+      <div class="article-meta">
+        <span>✍️ Chris Johnson — Faith Mining LLC</span>
+        <span>📅 December 11, 2026</span>
+        <span>⏱ 15 min read</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="article-body">
+    <div class="container">
+      <div class="prose">
+
+        <div class="update-note"><strong>Figures updated December 11, 2026.</strong> Market examples in this guide use BTC ~$46,800, network difficulty 145.09 trillion, network hashrate ~971 EH/s, and hashprice ~$21 per PH/s per day &mdash; re-verified at publish time. Market numbers move constantly &mdash; re-run your own inputs before acting on them.<br><br>Electricity is priced at $0.11/kWh in this guide only as a labeled assumption &mdash; check your own bill. All revenue and downtime figures are the author&rsquo;s calculations at the stated network figures, before pool fees, and assume the machine actually hits its rated hashrate.</div>
+        <p>A miner going offline feels like an emergency, and in a way it is: every hour it sits dead is hashrate you never get back. But most outages are not a dead miner. They are a tripped breaker, a bad cable, a wrong setting, or a dusty fan &mdash; and the fix is usually cheap. The trick is working the checklist in order instead of guessing. Start with power, then the network, then the pool, then the machine itself. Change one thing at a time and note what changed, so you know what actually fixed it.</p>
+
+        <h2>First: figure out what &ldquo;offline&rdquo; actually means</h2>
+
+        <p>&ldquo;Offline&rdquo; covers three different failures, and each one points somewhere else:</p>
+
+        <ul>
+          <li><strong>The pool dashboard shows the worker offline, but the miner&rsquo;s own web page still loads.</strong> The miner is alive and on your network. The problem is between the miner and the pool: config, DNS, a blocked port, or the pool itself.</li>
+          <li><strong>The miner&rsquo;s web page will not load at all.</strong> The miner has no network path, or it never booted. The problem is power, the cable, DHCP, or the control board.</li>
+          <li><strong>Nothing at all &mdash; no lights, no fans, no sound.</strong> The miner is not getting power. Start at the outlet and work forward.</li>
+        </ul>
+
+        <p>Write down what you see before you touch anything: which lights are on, whether the fans spin, what the pool dashboard says, and what changed since it last worked &mdash; a firmware update, a move, a power outage, a new router. That last question solves more cases than any tool will.</p>
+
+        <h2>Step 1: Power &mdash; the boring cause that wins most of the time</h2>
+
+        <p>Check the outlet first. Plug something else into it &mdash; a lamp, a phone charger &mdash; and confirm it has power. Then check the breaker. A miner is a continuous load, and breakers trip. If the breaker tripped, do not just flip it back on and walk away: figure out why. A single Antminer S21 Pro draws about 3,510 W, which is roughly 14.6 amps on a 240 V circuit. Electrical code treats a miner as a continuous load, which means it should use no more than 80% of the breaker&rsquo;s rating &mdash; 16 amps on a 20-amp breaker. A machine that ran fine for months can start tripping a breaker when summer heat raises the draw, or when a second load got added to the same circuit.</p>
+
+        <p>Look at the miner itself. The power supply fan should spin, and the status LEDs should do something. A solid red fault LED means the miner stopped with a hardware error; a blinking red means an active fault; no light at all means power is not reaching the control board. If the PSU fan spins but the miner stays dark, the PSU&rsquo;s small housekeeping rail may be alive while the main 12 V rail is dead &mdash; a spinning PSU fan does not prove the power supply is good.</p>
+
+        <p>Then do a real power cycle: unplug the miner (or switch it off at the PDU) and leave it unplugged for a full 60 seconds, not five. That gives the control board&rsquo;s capacitors time to discharge and clears wedged firmware state, expired DHCP leases, and stratum sessions hung by a brownout. A soft reboot from the web interface does not do the same thing. If the miner comes back after a hard power cycle, watch it for an hour before calling it fixed &mdash; a fault that clears on reboot and returns an hour later is still a fault.</p>
+
+        <p>If you smell burning, see a melted connector, or find a scorched hashboard, stop. Unplug it and skip to the last section. A miner that smells like burnt electronics is not a troubleshooting exercise anymore.</p>
+
+        <h2>Step 2: Network &mdash; can anything on your LAN see the miner?</h2>
+
+        <p>A miner that boots but never appears on your network is almost always one of four things: DHCP, the cable, the switch port, or a stale address after a move.</p>
+
+        <p><strong>Check the link lights.</strong> The Ethernet port on the miner should show a solid green link light and a flashing yellow activity light. No lights means no link: swap the cable first &mdash; a bad patch cable is the single most common network failure &mdash; then try a different port on the switch or router.</p>
+
+        <p><strong>Find the miner&rsquo;s IP.</strong> Open your router&rsquo;s admin page and look at the connected-devices or DHCP-clients list. Match the entry to the MAC address on the sticker on the miner or its control board. If you cannot get into the router, use the manufacturer&rsquo;s tool: Bitmain&rsquo;s IP Reporter on Windows (run as administrator, click Start, then hold the IP Report button on the control board until it beeps), or WhatsMinerTool for Whatsminers. Miners ship in DHCP mode &mdash; they expect your router to hand them an address. If DHCP is disabled on your router, or MAC filtering is on and the miner&rsquo;s MAC is not whitelisted, the miner will sit with no IP forever.</p>
+
+        <p><strong>Ping it.</strong> From a laptop on the same network, run <code>ping &lt;miner IP&gt;</code>. If the ping answers, the miner is on the LAN and the problem is further out. If it does not, and the cable and port are known good, the control board may not have booted &mdash; check the kernel log section below.</p>
+
+        <p><strong>Reserve the address.</strong> Once you find the miner, give it a static DHCP reservation in the router so its address stops changing. A miner that worked yesterday and vanished today often just got a new lease after a router reboot, and every bookmark and monitoring script is now pointing at the wrong address.</p>
+
+        <h2>Step 3: Pool reachability &mdash; can the miner get out to the internet?</h2>
+
+        <p>If the miner&rsquo;s web page loads but the pool shows it dead, test the path from the miner outward. From a computer on the same network, run <code>ping</code> against the pool hostname &mdash; for example, <code>ping stratum.ckpool.org</code> &mdash; and check for packet loss. Then test the actual port with <code>telnet &lt;pool host&gt; &lt;port&gt;</code> or <code>nc -vz &lt;pool host&gt; &lt;port&gt;</code> (for example, <code>telnet stratum.ckpool.org 3333</code>). If the ping works but the port test fails, the port is blocked somewhere between you and the pool: a firewall rule, an ISP filter, or a guest or office network that blocks non-standard ports. Many pools offer an alternate port &mdash; 443 or an SSL port &mdash; for exactly this situation. Check the pool&rsquo;s own documentation rather than guessing.</p>
+
+        <p>If the ping itself fails with a name-resolution error, the problem is DNS. Set the miner&rsquo;s DNS to a public resolver &mdash; 1.1.1.1 (Cloudflare) as primary and 8.8.8.8 (Google) as secondary &mdash; and try again. A wrong system clock can also break TLS handshakes on encrypted stratum connections, so if you use an SSL pool endpoint and the connection keeps failing, check that the miner&rsquo;s time is right.</p>
+
+        <h2>Step 4: Configuration &mdash; the typo that costs a day</h2>
+
+        <p>Config errors are one of the most common causes of a miner that will not connect, and the easiest to rule out. Open the miner&rsquo;s pool settings and check every field against the pool&rsquo;s current documentation, character by character. Do not trust a paste from an old screenshot.</p>
+
+        <ul>
+          <li><strong>Pool URL format.</strong> Antminers and Avalons take the full URL in one box: <code>stratum+tcp://stratum.ckpool.org:3333</code>. Small miners with separate host and port fields (Bitaxe&rsquo;s AxeOS, for example) want only the hostname &mdash; <code>stratum.ckpool.org</code> &mdash; with the port in its own field. Putting <code>stratum+tcp://</code> in a host-only field is one of the most common Bitaxe mistakes.</li>
+          <li><strong>Port.</strong> 3333 is the usual plain-stratum port, but use the exact port your pool documents. CKPool&rsquo;s high-difficulty port 4334 is for rented hashrate, not ordinary miners.</li>
+          <li><strong>Worker name.</strong> The usual culprit. A stray space, a smart quote pasted from a web page, the wrong separator &mdash; most pools want <code>account.worker</code>, some want <code>account/worker</code> &mdash; or a leftover password requirement. For solo pools, the worker is your Bitcoin address. Re-enter the fields by hand rather than trusting a paste.</li>
+          <li><strong>Backup pools.</strong> Check the order of your primary and backup pool rows. A miner pointed at a dead primary with no working backup will sit idle.</li>
+          <li><strong>Save, then restart.</strong> Most miners keep using the old pool settings until they restart. If you changed the config and nothing happened, you probably have not restarted yet.</li>
+        </ul>
+
+        <h2>Step 5: Heat and fans &mdash; the miner protecting itself</h2>
+
+        <p>If the miner boots, connects, and then stops hashing, heat is the prime suspect. ASICs have hardware thermal protection: when a sensor passes the limit, the control board throttles the hashrate or shuts the boards down entirely to keep the chips from cooking.</p>
+
+        <p>For Bitmain&rsquo;s S19 and S21 series, the rough envelope is: PCB temperatures of 45&ndash;65&deg;C are normal, the fans go to 100% around 75&deg;C, and the emergency cutoff is about 85&deg;C on the board or 95&deg;C on the chip. A miner that runs fine for twenty minutes and then quits, or one whose hashrate drops 20&ndash;50% for no clear reason, is usually throttling.</p>
+
+        <p>Check the kernel log (next step) for <code>ERROR_TEMP_TOO_HIGH</code>, then work the airflow before you buy parts:</p>
+
+        <ul>
+          <li><strong>Dust.</strong> Blow the heatsinks and fans out with compressed air, powered off and unplugged. Dust-clogged fins are the most common cause of a slow temperature climb.</li>
+          <li><strong>Intake air.</strong> If the miner is pulling its own hot exhaust back in, it will overheat no matter how clean it is. Fresh air in one side, hot air out the other, and never recirculated.</li>
+          <li><strong>One board hotter than the rest.</strong> If one hashboard runs noticeably hotter than the others in the same airflow, suspect that board, not the room.</li>
+        </ul>
+
+        <p>Fans fail the same way. The log will show <code>ERROR_FAN_LOST</code> or a fan at 0 RPM while the others spin. Before ordering a replacement, re-seat the fan cable &mdash; vibration loosens connectors over time, and a loose connector looks exactly like a dead fan. Check for debris jamming the blades, and confirm the fan spins freely by hand. On two-fan models, make sure a replacement went back in the right position: intake and exhaust fans are not interchangeable.</p>
+
+        <div class="ad-unit">
+          <div class="ad-label">Advertisement</div>
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-client="ca-pub-4198818748800027"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+
+        <h2>Step 6: Read the kernel log &mdash; it usually names the fault</h2>
+
+        <p>The kernel log is the single best diagnostic tool on a full-size ASIC, and most people skip it. On stock Bitmain firmware, log in to the web interface and open <strong>System &gt; Kernel Log</strong>. Read the first two or three minutes after boot &mdash; most faults show up while the boards initialize. Save a copy before you start rebooting repeatedly; every reboot overwrites useful evidence, and a repair shop will want the log.</p>
+
+        <p>The messages that matter most:</p>
+
+        <ul>
+          <li><code>ERROR_NET LOST</code> &mdash; the network dropped. Swap the cable and re-check pool settings before touching hardware.</li>
+          <li><code>ERROR_TEMP_TOO_HIGH</code> &mdash; thermal protection tripped. Clean and fix airflow first.</li>
+          <li><code>ERROR_FAN_LOST</code> or <code>Fan 1: 0 RPM</code> &mdash; fan or fan cable. Re-seat the connector.</li>
+          <li><code>Chain 0: 0 ASICs detected</code> or <code>Chain[X] find 0 asic</code> &mdash; a hashboard is not being seen. Re-seat the data ribbon cable between the control board and the board. If the fault stays after a re-seat and a reboot, that board needs bench testing.</li>
+          <li><code>ERROR_SOC_INIT: soc init failed!</code> or <code>ERROR_POWER_LOST</code> &mdash; control board or power supply fault.</li>
+          <li><code>Socket connect failed</code> &mdash; the miner cannot reach the pool. That is a network or config problem, not a hashboard problem.</li>
+        </ul>
+
+        <p>Message wording differs between models and firmware versions, so search the log for the keywords <code>temp</code>, <code>fan</code>, <code>chain</code>, <code>asic</code>, <code>power</code>, and <code>voltage</code> rather than expecting an exact match.</p>
+
+        <h2>Step 7: Firmware &mdash; update with a purpose, not on a schedule</h2>
+
+        <p>Firmware is a real cause of offline miners &mdash; a bad flash, a version that does not match the hardware revision, or a custom firmware profile pushed past what the silicon tolerates &mdash; but it is also the easiest way to turn a small problem into a bricked control board. Rules:</p>
+
+        <ul>
+          <li><strong>Do not update firmware to fix a problem you have not diagnosed.</strong> If the log points at a fan, no firmware version will fix the fan.</li>
+          <li><strong>Use the exact firmware for your exact model and hardware revision.</strong> The S19, S21, and S21 XP use different firmware formats. The wrong file can brick the board.</li>
+          <li><strong>If the firmware itself is damaged</strong> &mdash; the miner will not boot, or the web interface is gone &mdash; an SD card recovery reinstalls a clean image. Download the recovery image from the manufacturer for your exact model, flash it to a FAT32 SD card, insert it, and boot. Custom firmware may handle recovery differently, so check its documentation first.</li>
+          <li><strong>Aftermarket firmware</strong> (Braiins OS, VNISH, LuxOS) has its own reset and recovery paths. If you run one, follow its docs, not Bitmain&rsquo;s. The earlier Faith Mining guide on aftermarket firmware covers the trade-offs.</li>
+        </ul>
+
+        <h2>A note on small home miners: Wi-Fi is the usual suspect</h2>
+
+        <p>Bitaxe, NerdQaxe, and Avalon Nano 3S miners connect over Wi-Fi, not Ethernet, and their failure modes are different. The ESP32 chips in Bitaxe boards only speak 2.4 GHz &mdash; they cannot see a 5 GHz network at all. If your router broadcasts both bands under one name with band steering, give the 2.4 GHz band its own SSID and point the miner at that. WPA3-only security can also block them; WPA2 or WPA2/WPA3 mixed mode works.</p>
+
+        <p>A fresh Bitaxe broadcasts its own setup network, <code>Bitaxe_XXXX</code>, and the setup page lives at <code>http://192.168.4.1</code>. Once it knows your home Wi-Fi, that setup network disappears &mdash; which is normal, not a fault. If the dashboard loads but the pool shows disconnected, check the AxeOS pool page first: the host field takes only the hostname, and nine times out of ten the mistake is there. And if the pool dashboard shows the worker offline while the miner&rsquo;s own hashrate display looks fine, do a cold power cycle &mdash; unplug for a full 10 seconds. A soft restart from AxeOS does not reliably clear a dead stratum socket; a cold boot does.</p>
+
+        <p>For the Avalon Nano 3S, the same Wi-Fi rules apply, plus its USB Wi-Fi dongle: make sure it is seated, and if you change Wi-Fi networks, expect to do a full reset and reconfigure through the app.</p>
+
+        <h2>Step 8: Pool-side or miner-side? Prove it before you open anything</h2>
+
+        <p>Before you unscrew a case, prove which side of the connection is broken:</p>
+
+        <ul>
+          <li><strong>Check the pool&rsquo;s status page.</strong> Pools have maintenance windows and outages. If the pool is down, every worker on it is down, and no amount of work on your miner will help.</li>
+          <li><strong>Check your other workers.</strong> If one miner is offline and the rest on the same pool are hashing, the problem is that miner. If all of them dropped at once, the problem is your network, your power, or the pool.</li>
+          <li><strong>Point the miner at a different pool.</strong> A known-good second pool is the fastest isolation test there is. If it hashes on the second pool, the first pool&rsquo;s endpoint or your account there is the problem. If it fails on both, the miner or your network is the problem.</li>
+        </ul>
+
+        <h2>When to factory reset &mdash; and when not to</h2>
+
+        <p>A factory reset wipes the pool URLs, worker names, network settings, and login password, and returns the miner to the state it shipped in. It is the right move when the config is corrupted, you are locked out of the web interface, or the miner misbehaves after a firmware change and nothing else explains it. It is the wrong move for a hardware fault: a reset will not fix a dead fan, a missing hashboard, or a tripped breaker.</p>
+
+        <p>On current Bitmain stock firmware (S19, S21 and similar): power the miner on, wait about 2 minutes for it to fully boot, then press and hold the <strong>Reset</strong> button on the control board for about 5 seconds and release. The miner restores its settings and restarts on its own within about 4 minutes &mdash; do not cut power during that window. The button only works in a short window after boot, roughly the first 10 minutes, so if you miss it, power-cycle and try again. After the reset, find the miner&rsquo;s new IP from your router or IP Reporter, because the address may change once DHCP is active again. The login returns to the factory default &mdash; <code>root</code> / <code>root</code> on stock firmware, or <code>root</code> / <code>admin</code> after a reset or SD flash on newer Bitmain guidance &mdash; so change it once you are back in. If you can still reach the web interface, the same reset is available there under System &gt; Administration &gt; Restore factory settings, which is the cleaner route.</p>
+
+        <h2>When to stop and get help</h2>
+
+        <p>Some faults are not home repairs. Stop, unplug the miner, and talk to a repair shop or the manufacturer if you find any of these:</p>
+
+        <ul>
+          <li>A burnt smell, a melted connector, or visible scorching on a board or the PSU.</li>
+          <li>A breaker that trips the moment the miner powers on, or any sign of damaged mains wiring.</li>
+          <li>The same hashboard disappearing after a cable re-seat, a reboot, and a firmware check &mdash; that board needs bench testing with a test fixture to find the bad chip.</li>
+          <li>Liquid exposure, corrosion, or a fault that returns after you have worked the power, network, airflow, and firmware checks.</li>
+        </ul>
+
+        <p>Also check the warranty before you open the case. Opening a miner under warranty can void it, and a board-level repair is usually cheaper than a replacement board once you price the part, the shipping, and the downtime. At current figures &mdash; BTC ~$46,800 and hashprice ~$21 per PH/s per day &mdash; a 200 TH/s machine earns roughly $4.20 a day before power, so a week of downtime costs about $29 in revenue before electricity. That is the number to weigh a repair quote against: if the repair costs more than a few weeks of the machine&rsquo;s earnings, replacing the machine may be the better call. The Faith Mining ROI calculator can run that comparison with your own power price.</p>
+
+        <h2>The bottom line</h2>
+
+        <p>Work the checklist in order: power, network, pool, heat, log, firmware. Most offline miners are found in the first three steps &mdash; a tripped breaker, a bad cable, a DHCP lease that expired, or a typo in the pool settings. The kernel log usually names the fault outright, so read it before you start swapping parts. Save the factory reset for config problems and lockouts, not hardware faults. And when you find burn damage, a breaker that will not stay on, or a hashboard that keeps disappearing, stop and get help &mdash; that is a repair-shop problem, not a checklist problem.</p>
+
+        <p>If you want to check whether the machine is worth repairing at all, run its numbers through the free <a href="https://tools.faithmining.net/bitcoin-miner-roi/">Faith Mining Bitcoin Miner ROI Calculator</a> at your own electricity rate, and the <a href="https://tools.faithmining.net/solo-mining-odds/">Solo Mining Odds Calculator</a> if the miner is pointed at a solo pool. A miner that is offline for an hour is an annoyance. A miner that stays offline because the fault was never actually found is money lost a little bit at a time, every day.</p>
+
+<div class="ad-unit">
+          <div class="ad-label">Advertisement</div>
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-client="ca-pub-4198818748800027"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+
+<p style="font-size:0.85rem;color:var(--text-muted);">Sources: Market figures Dec 11, 2026 &mdash; BTC ~$46,800, difficulty 145.09T, network hashrate ~971 EH/s (7-day average), hashprice ~$21/PH/day: Simple Mining (https://www.simplemining.io/stats, read Dec 11, 2026) and Firsthand Bitcoin (https://firsthandbitcoin.com/data, updated Dec 11, 2026). Antminer LED meanings, kernel-log error strings, and temperature thresholds: Endless Mining, &ldquo;How to Diagnose a Faulty Bitmain Antminer&rdquo; (https://endlessmining.com/us/blog/how-to-diagnose-a-faulty-bitmain-antminer-step-by-step-guide-with-pictures, updated June 2026) and RuPool, &ldquo;Antminer Errors: Overheating, Fans, Hash Boards, Power&rdquo; (https://rupool.pro/en/academy/maintenance-and-repair/antminer-errors/). Solid-red LED procedure and error strings: D-Central, &ldquo;Antminer &ndash; LED Indicator Red Solid&rdquo; (https://d-central.tech/asic-troubleshooting/antminer-led-indicator-red-solid/). Pool-connection diagnostics, DNS, and port tests: D-Central, &ldquo;What if the miner can&rsquo;t connect to the mining pool?&rdquo; (https://d-central.tech/troubleshooting/what-if-the-miner-cant-connect-to-the-mining-pool/, updated July 12, 2026) and ViaBTC, &ldquo;How to Troubleshoot Stratum Connection Drops on ASIC Miners&rdquo; (https://www.viabtc.com/en/blog/Mining-how-to-troubleshoot-stratum-connection-drops-on-asic-miners-734). Network/DHCP diagnosis and IP Reporter: D-Central, &ldquo;Troubleshooting Internet Connection and Miner IP Issues&rdquo; (https://d-central.tech/troubleshooting/troubleshooting-internet-connection-and-miner-ip-issues/, updated July 13, 2026) and WhalePool help (https://www.whalepool.com/mining/help-problem-detail?type=5&amp;title=hashrate8). Factory reset procedure and default logins: D-Central, &ldquo;Reset Your ASIC Miner to Factory Settings&rdquo; (https://d-central.tech/troubleshooting/resetting-miner-to-factory-settings-what-you-need-to-know/, last reviewed Aug 14, 2026), antminer-firmware.eu (https://www.antminer-firmware.eu/bitmain-tools/antminer-factory-reset/, published Dec 10, 2026), and Project Hash (https://projecthash.net/blog/miner-ip-address-default-login/, checked Nov 29, 2026). Small-miner Wi-Fi troubleshooting: D-Central Bitaxe guides (https://d-central.tech/asic-troubleshooting/bitaxe-axeos-connection-issues/ and https://d-central.tech/asic-troubleshooting/bitaxe-stratum-api-stuck-after-wifi-timeout/), Bitaxe Troubleshooter (https://bitaxe.de/en/miner-troubleshooter), and Canaan Avalon Nano 3S user manual (https://manuals.plus/asin/B0DT1D62M5.pdf). Thermal thresholds: RamzArzNegaran ASIC runbook (https://ramzarznegaran.com/en/news/asic-miner-maintenance-thermal-throttling/). Power, downtime, and repair-vs-replace figures are the author&rsquo;s own calculations from the stated network figures and the manufacturer&rsquo;s rated specs (Antminer S21 Pro, 234 TH/s, 3,510 W).</p>
+
+
+              </div>
+
+      <div class="related-section">
+        <h3>More from Faith Mining</h3>
+        
+        <div class="related-grid">
+          <a href="/blog/home-bitcoin-mining-setup" class="related-card">
+            <h4>Home Bitcoin Mining Setup: The Complete Beginner's Guide</h4>
+            <p>Power, networking, ventilation, and pool setup — the full walkthrough for getting a home miner running the first time.</p>
+          </a>
+          <a href="/blog/aftermarket-mining-firmware" class="related-card">
+            <h4>Aftermarket Mining Firmware: Braiins OS, VNISH, and LuxOS — Worth It or Not?</h4>
+            <p>What third-party firmware actually delivers, what it costs, and what it risks — including its own reset and recovery paths.</p>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">© <span id="year"></span> Faith Mining LLC</p>
+      <nav class="footer-links">
+        <a href="/">Home</a>
+        <a href="/#blog">Blog</a>
+        <a href="/about">About</a>
+        <a href="mailto:info@faithmining.net">Contact</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Use</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
