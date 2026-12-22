@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Power Supplies and Breakers: The Electrical Checklist Before You Plug In a Miner — Faith Mining</title>
+  <meta name="description" content="120V vs 240V, the 80% continuous-load rule, PSU sizing and efficiency, PDUs, what a 240V circuit costs to add, and the power-strip and extension-cord mistakes that melt things.">
+  <link rel="canonical" href="https://www.faithmining.net/blog/miner-power-supply-breaker-checklist">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4198818748800027" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #0C0C0F; --bg-surface: #141418; --bg-elevated: #1C1C23;
+      --border: rgba(255,255,255,0.06); --border-orange: rgba(247,147,26,0.35);
+      --text: #EDEDF0; --text-secondary: #9292A0; --text-muted: #4A4A5A;
+      --orange: #F7931A; --orange-light: #FFA733; --orange-glow: rgba(247,147,26,0.10);
+      --font: 'Inter', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --radius: 10px; --radius-lg: 14px; --transition: 150ms ease;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    a { color: var(--orange); text-decoration: none; }
+    a:hover { color: var(--orange-light); }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    .prose { max-width: 720px; margin: 0 auto; }
+
+    .site-header { position: sticky; top: 0; z-index: 100; background: rgba(12,12,15,0.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .header-inner { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1rem; color: var(--text); }
+    .logo:hover { color: var(--text); }
+    .logo-mark { width: 30px; height: 30px; background: var(--orange); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #000; font-weight: 800; font-size: 0.9rem; flex-shrink: 0; }
+    .nav-link { font-size: 0.85rem; font-weight: 500; color: var(--text-secondary); transition: color var(--transition); }
+    .nav-link:hover { color: var(--text); }
+
+    .article-hero { padding: 64px 0 48px; text-align: center; position: relative; }
+    .article-hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 900px; height: 400px;
+      background: radial-gradient(ellipse at center top, rgba(247,147,26,0.15) 0%, rgba(247,147,26,0.05) 45%, transparent 70%);
+      pointer-events: none;
+    }
+    .article-eyebrow { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--orange); background: var(--orange-glow); border: 1px solid var(--border-orange); padding: 4px 14px; border-radius: 100px; margin-bottom: 20px; }
+    .article-hero h1 { font-size: clamp(1.8rem, 4.5vw, 2.8rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 20px; max-width: 780px; margin-left: auto; margin-right: auto; }
+    .article-meta { display: flex; align-items: center; justify-content: center; gap: 20px; font-size: 0.82rem; color: var(--text-muted); flex-wrap: wrap; }
+
+    .article-body { padding: 0 0 80px; }
+    .prose h2 { font-size: 1.5rem; font-weight: 700; color: var(--text); letter-spacing: -0.02em; margin: 48px 0 16px; line-height: 1.3; }
+    .prose h3 { font-size: 1.1rem; font-weight: 600; color: var(--text); margin: 32px 0 12px; }
+    .prose p { font-size: 1rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 20px; }
+    .prose p strong { color: var(--text); font-weight: 600; }
+    .prose ul, .prose ol { padding-left: 24px; margin-bottom: 20px; }
+    .prose li { font-size: 1rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 8px; }
+    .prose li strong { color: var(--text); }
+
+    .callout-box { background: var(--bg-surface); border-left: 3px solid var(--orange); border-radius: 0 var(--radius) var(--radius) 0; padding: 20px 24px; margin: 32px 0; }
+    .callout-box p { margin: 0; font-size: 0.95rem; }
+
+    .comparison-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 32px 0; }
+    .comparison-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; }
+    .comparison-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 14px; }
+    .comparison-card.pool h3 { color: #60A5FA; }
+    .comparison-card.solo h3 { color: var(--orange); }
+    .comparison-card ul { padding-left: 16px; }
+    .comparison-card li { font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 8px; line-height: 1.6; }
+
+    .ad-unit { margin: 40px 0; text-align: center; }
+    .ad-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 6px; }
+
+    .cta-box { background: var(--bg-surface); border: 1px solid var(--border-orange); border-radius: var(--radius-lg); padding: 32px; margin: 48px 0; text-align: center; }
+    .cta-box h3 { font-size: 1.15rem; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+    .cta-box p { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 20px; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--orange); color: #000 !important; font-weight: 600; font-size: 0.95rem; padding: 11px 22px; border-radius: var(--radius); transition: background var(--transition); }
+    .btn-primary:hover { background: var(--orange-light); color: #000 !important; }
+
+    .related-section { border-top: 1px solid var(--border); padding: 48px 0; }
+    .related-section h3 { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 20px; }
+    .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .related-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; transition: border-color var(--transition); }
+    .related-card:hover { border-color: var(--border-orange); }
+    .related-card h4 { font-size: 0.95rem; font-weight: 600; color: var(--text); margin-bottom: 6px; line-height: 1.4; }
+    .related-card p { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.6; }
+
+    .site-footer { border-top: 1px solid var(--border); padding: 32px 0; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .footer-copy { font-size: 0.8rem; color: var(--text-muted); }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { font-size: 0.8rem; color: var(--text-muted); transition: color var(--transition); }
+    .footer-links a:hover { color: var(--text-secondary); }
+
+    @media (max-width: 640px) {
+      .article-hero { padding: 48px 0 36px; }
+      .comparison-grid { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+
+    .prose table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 0.88rem; }
+    .prose th { text-align: left; font-weight: 600; color: var(--text); padding: 10px 12px; border-bottom: 1px solid var(--border-orange); }
+    .prose td { color: var(--text-secondary); padding: 10px 12px; border-bottom: 1px solid var(--border); line-height: 1.6; }
+    .prose td strong { color: var(--text); }
+    .prose table code { font-family: var(--font-mono); font-size: 0.82rem; color: var(--text); }
+    @media (max-width: 640px) { .prose table { font-size: 0.78rem; } .prose th, .prose td { padding: 8px 6px; } }
+  .update-note{background:var(--bg-surface);border:1px solid var(--border-orange);border-radius:var(--radius);padding:14px 20px;margin:0 0 28px;font-size:0.9rem;color:var(--text-secondary);}.update-note strong{color:var(--orange);}</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo">
+        <span class="logo-mark">F</span>
+        Faith Mining
+      </a>
+      <nav style="display:flex;gap:24px;align-items:center;">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/#blog" class="nav-link">Blog</a>
+        <a href="/about" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="article-hero">
+    <div class="container">
+      <div class="article-eyebrow">⚡ Home Mining</div>
+      <h1>Power Supplies and Breakers: The Electrical Checklist Before You Plug In a Miner</h1>
+      <div class="article-meta">
+        <span>✍️ Chris Johnson — Faith Mining LLC</span>
+        <span>📅 December 22, 2026</span>
+        <span>⏱ 8 min read</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="article-body">
+    <div class="container">
+      <div class="prose">
+
+        <div class="update-note"><strong>Figures updated December 22, 2026.</strong> Market examples in this guide use BTC ~$45,300, network difficulty 134.68 trillion, and hashprice ~$21.39 per PH/s per day &mdash; re-verified at publish time. Market numbers move constantly. Electricity is priced at $0.11/kWh in this guide only as a labeled assumption &mdash; check your own bill. Electrical installation costs are labeled estimates from the sources at the end, not quotes. Worked examples are the author's calculations from the stated figures. This guide is general information, not electrical advice for your house: have a licensed electrician size and install any new circuit, and follow your local code and permit rules.</div>
+
+        <p>Most home mining problems that look like miner problems start at the wall. A full-size ASIC is not like a computer you plug in wherever there is a spare outlet. It is a continuous high load &mdash; thousands of watts, drawn at close to full power, 24 hours a day. That is closer to running a dryer or an EV charger nonstop than to running a PC. The electrical side is where home setups actually fail: tripped breakers, hot plugs, power supplies that will not start, and in the bad cases, melted cords.</p>
+
+        <p>The good news is that the checklist is short. Voltage first, then the continuous-load rule, then the power supply, then everything between the breaker panel and the miner. Work it in that order before you plug anything in.</p>
+
+        <h2>Start with voltage: 120V vs 240V</h2>
+
+        <p>North American homes are fed with split-phase service: two 120V legs. A normal wall outlet uses one leg, so it delivers 120V. Heavy appliances &mdash; dryers, ranges, water heaters, EV chargers &mdash; use both legs together and get 240V.</p>
+
+        <p>That difference decides what you can run, for two separate reasons.</p>
+
+        <p><strong>The power supply may not accept 120V at all.</strong> Current full-size miners are built for higher-voltage input. Bitmain lists the Antminer S21 at 3,500 W at the wall with a single-phase input range of 220–277V, and its APW17 power supply is rated for that range. The earlier APW12 used in the S19 series is rated 200–240V. A standard 120V outlet is below both ranges, so these machines will not run properly on it &mdash; this is not a matter of trying harder or using an adapter. Check the input range printed on your miner's power supply, not a reseller listing, because listings sometimes print a different range than the maker.</p>
+
+        <p><strong>The current doubles at half the voltage.</strong> Amps equal watts divided by volts. Take a 3,500 W miner as the example:</p>
+
+        <ul>
+
+          <li>At 240V: 3,500 ÷ 240 = about 14.6 A</li>
+
+          <li>At 120V: 3,500 ÷ 120 = about 29.2 A</li>
+
+        </ul>
+
+        <p>No normal household circuit carries 29 A continuously, which brings us to the rule that governs everything else in this guide.</p>
+
+        <p>Small home miners are a different story. A board-level miner drawing tens of watts, or a compact home unit drawing a few hundred watts with a power supply rated for 120V input, is fine on a normal outlet. The dividing line is roughly this: if the miner draws more than about 1,440 W, plan on 240V. That number comes from the next section.</p>
+
+        <h2>The continuous-load rule: 80% of the breaker rating</h2>
+
+        <p>The National Electrical Code (NEC) defines a <strong>continuous load</strong> as one where the maximum current is expected to continue for three hours or more. A miner running around the clock is the textbook example.</p>
+
+        <p>For continuous loads, NEC 210.20(A) requires the breaker to be rated at not less than 125% of the load. Read from the other direction, that is the <strong>80% rule</strong>: a standard breaker should carry no more than 80% of its rating continuously. The wire has to be sized the same way under NEC 210.19(A)(1) &mdash; which is why you never fix a tripping breaker by installing a bigger breaker on the same wire. The breaker protects the wire in the wall.</p>
+
+        <p>Here is what that means in watts, which is how miners are sold:</p>
+
+        <table>
+
+          <thead><tr><th>Circuit</th><th>Continuous limit (80%)</th><th>Watts available continuously</th></tr></thead>
+
+          <tbody>
+
+            <tr><td>120V, 15 A</td><td>12 A</td><td>1,440 W</td></tr>
+
+            <tr><td>120V, 20 A</td><td>16 A</td><td>1,920 W</td></tr>
+
+            <tr><td>240V, 20 A</td><td>16 A</td><td>3,840 W</td></tr>
+
+            <tr><td>240V, 30 A</td><td>24 A</td><td>5,760 W</td></tr>
+
+            <tr><td>240V, 50 A</td><td>40 A</td><td>9,600 W</td></tr>
+
+          </tbody>
+
+        </table>
+
+        <p>Now run the S21 example through it. At 3,500 W on 240V it draws about 14.6 A. Divided by 0.8, that needs a circuit rated at least 18.2 A, so a dedicated 240V, 20 A circuit is the standard answer &mdash; one miner per circuit, with about 340 W of continuous headroom to spare. Two S21s draw 7,000 W together, which does not fit a 30 A circuit's 5,760 W continuous limit; they need either two 20 A circuits or one 50 A circuit feeding a properly rated distribution setup.</p>
+
+        <p>Two cautions on the math. First, use the miner's wall draw, and remember nameplate figures carry tolerances &mdash; Bitmain's S21 figure is typically quoted at ±5%, so a unit can draw somewhat more than 3,500 W. Second, the limit is for everything on the circuit, not just the miner. A "dedicated" circuit means nothing else shares it. If lights, a freezer, or another miner share the breaker, their draw comes out of the same budget.</p>
+
+        <h2>What a 240V circuit costs to add</h2>
+
+        <p>If you do not already have a suitable dedicated circuit, budget for an electrician. As estimates &mdash; national ranges, not quotes &mdash; HomeGuide-based cost guides put a new 240V outlet with a dedicated circuit at about <strong>$250 to $800</strong> when the panel has capacity and the run is short. Longer runs, finished walls, and higher-amperage circuits push toward $750 to $1,500 or more, and work that requires a subpanel, panel replacement, or service upgrade can run $1,500 to $5,000 or more. A reasonable planning estimate for an uncomplicated installation is $500 to $1,000, with the actual quote depending on distance from the panel, wire size, local labor rates, permits, and whether your panel has spare capacity and breaker space.</p>
+
+        <p>That last point matters more than the receptacle. A 200 A service sounds like plenty until you add up the range, dryer, water heater, HVAC, and an EV charger. The electrician's load calculation &mdash; not the number printed on the main breaker &mdash; decides how much continuous mining load the house can carry. Get that answer before you buy the miner, not after. Permits and inspection are part of doing this right in most jurisdictions, and local rules (including GFCI requirements for garage receptacles in many areas) are the electrician's job to apply.</p>
+
+        <p>For scale, compare the installation cost with the running cost. A 3,500 W miner uses 84 kWh a day. At the labeled assumption of $0.11/kWh used in this guide, that is about $9.24 a day in electricity. At hashprice near $21.39 per PH/s per day, a 200 TH/s machine earns about $4.28 a day before pool fees &mdash; which is the honest December 2026 math, and a reminder that the electrical work should be sized for a machine you have already decided is worth running. Check your own rate and run your own numbers; at many residential rates, a full-size miner does not cover its power bill right now.</p>
+
+        <h2>Power supply sizing and efficiency</h2>
+
+        <p>On most ASICs the power supply (PSU) is part of the machine, and the published wattage is measured at the wall &mdash; it already includes PSU losses. Do not add an efficiency penalty on top of a wall-draw figure, or you will double-count.</p>
+
+        <p>Where PSU choice does matter:</p>
+
+        <ul>
+
+          <li><strong>Input range.</strong> As above, APW12 supplies are rated 200–240V and APW17 supplies 220–277V. A replacement PSU has to match both the input range your circuit provides and the output the miner expects.</li>
+
+          <li><strong>Output voltage and connectors.</strong> APW12 variants come in 12–15V and 14–17V output versions for different miner families, and connector types changed between generations. A PSU that physically plugs in is not automatically the right PSU.</li>
+
+          <li><strong>Headroom.</strong> Bitmain's APW12 documentation generally recommends keeping the load at or below about 90% of the PSU's rated output. Running a supply at its absolute limit, in a hot room, around the clock, is how supplies die early. If you overclock, the PSU and the circuit both need to be sized for the overclocked draw, not the stock figure.</li>
+
+          <li><strong>Efficiency.</strong> APW12-class supplies are rated around 93–95% conversion efficiency at their best, with Bitmain documenting maximum conversion efficiency of 95% and power factor above 0.99 at full load. The difference is real money at mining scale. As an example calculation: delivering 3,300 W of DC power at 93% efficiency draws about 3,548 W from the wall; at 95% it draws about 3,474 W. That 74 W gap is about 1.8 kWh a day &mdash; roughly $0.20 a day at the assumed $0.11/kWh, or about $71 a year, per miner. Efficiency is also heat: every watt lost in the PSU is a watt heating the room without hashing.</li>
+
+        </ul>
+
+        <p>One safety note that belongs here: ASIC power supplies contain capacitors that can hold a dangerous charge after unplugging. Opening a PSU is not a home repair job. Replace a failed supply as a unit.</p>
+
+        <h2>PDUs and wiring basics</h2>
+
+        <p>A <strong>PDU</strong> (power distribution unit) takes one high-capacity input and splits it into multiple outlets, usually with its own breakers per outlet bank. It is the right tool when one 30 A or 50 A circuit feeds several miners. It does not create capacity &mdash; it only divides what the circuit already provides.</p>
+
+        <p>A typical 30 A, 240V PDU illustrates the ratings to check. Eaton/Tripp Lite's 5.8 kW single-phase units take an L6-30P input, are agency-derated to 24 A continuous (the same 80% rule), and split outlets into banks protected by 20 A breakers, with per-outlet limits such as 12 A maximum per C13 outlet and 16 A maximum per C19 outlet. So on a PDU like that, the checks stack: total load under 24 A continuous, each bank under its breaker, and each outlet under its own rating. A 3,500 W miner drawing 14.6 A fits a C19 outlet rated 16 A but not a C13 outlet rated 12 A &mdash; the plug shape is a rating, not just a shape.</p>
+
+        <p>The wiring behind the receptacle follows the same pattern. As typical examples for copper cable, a 20 A circuit uses 12 AWG, a 30 A circuit 10 AWG, and a 50 A circuit 6 AWG, with long runs sometimes needing heavier wire to limit voltage drop. Those are examples for understanding quotes, not a wiring guide &mdash; conductor size, cable type, and protection are set by code, the load calculation, and your electrician. What you should take away is the matching principle: breaker, wire, receptacle, PDU, cord, and PSU input all have to be rated for the same job, and the weakest link sets the limit.</p>
+
+        <p>Receptacle types are worth learning to recognize. NEMA 6-20 is the common 240V, 20 A outlet for a single miner. L6-30 is the locking 30 A version often feeding a PDU, and 14-50 is the 50 A outlet used for ranges and EV charging. Adapters that change plug shapes do not change ratings, and an adapter that lets a 30 A load connect to a circuit that cannot carry it continuously is a hazard, not a solution. Sharing a dryer circuit by swapping plugs is the same problem in another form: the circuit was sized for an intermittent appliance, not a continuous miner, and it is not dedicated.</p>
+
+        <h2>Common mistakes</h2>
+
+        <ul>
+
+          <li><strong>Power strips.</strong> A typical household power strip is rated 15 A total for everything plugged into it, often less, and it is built for lamps and chargers. A miner is a continuous load near that entire rating by itself. Full-size miners do not belong on power strips, and daisy-chaining strips or plugging a strip into an extension cord stacks connections that each add resistance and heat.</li>
+
+          <li><strong>Undersized extension cords.</strong> Cord ratings depend on gauge and length. As examples from ESFI-based guidance, 16 AWG cords are light duty (around 13 A over short lengths), 14 AWG around 15 A, and 12 AWG is the heavy-duty choice for high loads &mdash; and longer cords carry less. The breaker does not protect an undersized cord: a cord can overheat at a current the breaker considers normal, because the breaker is sized for the wire in the wall. If a miner needs an extension cord to reach power, the real fix is a properly placed dedicated circuit. Any cord you do use for smaller equipment should be as short as possible, rated above the load, and checked for warmth.</li>
+
+          <li><strong>Sizing to the breaker number.</strong> Planning to draw 20 A continuously from a 20 A breaker ignores the 80% rule and invites nuisance trips and hot terminations. Plan to 16 A.</li>
+
+          <li><strong>Upsizing a breaker to stop trips.</strong> If a breaker trips under a miner, the circuit is telling you something. A larger breaker on the same wire removes the protection the wire needs.</li>
+
+          <li><strong>Step-up transformers and improvised voltage conversion.</strong> Converting 120V to 240V for a 3,500 W continuous load means the 120V side still has to supply the full power at double the current, plus conversion losses. It does not solve the circuit problem and adds a failure point. The correct fix is a real 240V circuit.</li>
+
+          <li><strong>Ignoring heat at connections.</strong> Loose receptacles, worn plugs, and cheap adapters heat up under continuous load long before anything trips. A plug or outlet that is noticeably warm, discolored, or loose is a stop-and-fix sign, not a quirk. The same goes for a breaker that feels hot or trips repeatedly.</li>
+
+          <li><strong>Forgetting the rest of the house.</strong> Panel capacity, other large loads, and summer HVAC demand all share the same service. The load calculation comes first.</li>
+
+        </ul>
+
+        <h2>The checklist</h2>
+
+        <p>Before you plug in a miner, in order:</p>
+
+        <ol>
+
+          <li><strong>Read the PSU label.</strong> Confirm the input voltage range, and confirm your circuit actually provides it.</li>
+
+          <li><strong>Get the wall draw.</strong> Use the maker's wattage, allow for its tolerance, and size for any overclock you plan to run.</li>
+
+          <li><strong>Convert to amps.</strong> Watts ÷ volts, then divide by 0.8 to get the minimum circuit rating. Round up to a standard breaker size.</li>
+
+          <li><strong>Confirm the circuit is dedicated</strong> and that breaker, wire, and receptacle ratings match. If it is a new circuit, have an electrician do the load calculation, permit, and install.</li>
+
+          <li><strong>Check every link downstream.</strong> PDU input and bank ratings, per-outlet limits (C13 vs C19), and cord rating and gauge. No power strips, no daisy chains, no undersized extension cords.</li>
+
+          <li><strong>Run it and verify.</strong> After an hour at full load, check that the plug, receptacle, cord, and breaker are not hot, and confirm the miner's reported draw matches your math. Recheck after any change in settings.</li>
+
+        </ol>
+
+        <h2>The bottom line</h2>
+
+        <p>A miner is a continuous load, and continuous loads have rules: the power supply's input range decides whether 120V is even an option, the 80% rule decides how much of a breaker's rating you can actually use, and every component between the panel and the miner &mdash; wire, receptacle, PDU, cord &mdash; has to be rated for the job. For a current full-size machine around 3,500 W, that almost always means a dedicated 240V, 20 A circuit per miner, installed by an electrician, with an estimated $250 to $800 for a straightforward job and more if the panel needs work. Small miners under roughly 1,440 W with 120V-rated supplies are the exception, not the pattern.</p>
+
+        <p>Do the electrical math before you buy the machine, and the miner becomes the easy part. To check whether the machine is worth running once it is plugged in, run its hashrate, wall draw, and your actual electricity rate through the free <a href="https://tools.faithmining.net/bitcoin-miner-roi/">Faith Mining Bitcoin Miner ROI Calculator</a>, and see the <a href="/blog/electricity-costs-mining-profitability">electricity costs guide</a> for how the rate itself is built.</p>
+
+        <div class="ad-unit">
+          <div class="ad-label">Advertisement</div>
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-client="ca-pub-4198818748800027"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+
+        <p style="font-size:0.85rem;color:var(--text-muted);">Sources: Continuous-load definition and 125%/80% rule &mdash; NEC Article 100, 210.19(A)(1), 210.20(A), summarized at https://www.sparkyready.com/blog/continuous-load-125-percent and https://zhukovskyi.space/blog/continuous-load-125-percent-rule/. Antminer S21 specifications (200 TH/s, 3,500 W, 220–277V input) and APW12/APW17 input ranges &mdash; https://rigmining.org/articles/how-much-power-does-an-asic-miner-need/ and https://www.asicprofit.com/blog/asic-power-supply-psu-apw. APW12 output, efficiency, power factor, and 90% load guidance &mdash; Bitmain APW12 series documentation via https://manuals.plus/m/d38f3bd63e1f3f45ae579db3e6fd94ffe9fdf82c86cec30fa46208ad12c3e8a6.pdf. 240V circuit installation cost estimates &mdash; https://www.thepricer.org/how-much-does-240v-outlet-installation-cost/ (updated November 10, 2026) and https://breakerbench.com/outlets/240v-outlet-installation/ (updated December 10, 2026), both citing HomeGuide ranges. PDU ratings example &mdash; Eaton/Tripp Lite 5.8 kW PDU specifications, https://tripplite.eaton.com/taa-compliant-5-5-8kw-single-phase-switched-pdu-208-240v-outlets-8-c13-6-c19-l6-30p-15ft-cord-2u-rack-mount~PDUMH30HV19NTAA. Extension cord gauge and length ratings &mdash; ESFI-based guidance at https://www.hancoelectric.com/learn-extension-cords.php. Network figures December 22, 2026 &mdash; BTC ~$45,300, difficulty 134.68T, hashprice ~$21.39/PH/day (https://firsthandbitcoin.com/data/today and https://joulemath.com/hashprice/). Worked examples are the author's calculations from the stated figures.</p>
+
+      </div>
+
+      <div class="related-section">
+        <h3>More from Faith Mining</h3>
+        <div class="related-grid">
+          <a href="/blog/home-bitcoin-mining-setup" class="related-card">
+            <h4>Home Bitcoin Mining Setup</h4>
+            <p>The full home setup picture — space, power, cooling, and network.</p>
+          </a>
+          <a href="/blog/electricity-costs-mining-profitability" class="related-card">
+            <h4>Electricity Costs and Mining Profitability</h4>
+            <p>How to calculate your power costs and find your break-even rate.</p>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">© <span id="year"></span> Faith Mining LLC</p>
+      <nav class="footer-links">
+        <a href="/">Home</a>
+        <a href="/#blog">Blog</a>
+        <a href="/about">About</a>
+        <a href="mailto:info@faithmining.net">Contact</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Use</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
