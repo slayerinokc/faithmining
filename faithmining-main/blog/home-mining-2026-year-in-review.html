@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Bitcoin Mining in 2026: What Changed This Year — Faith Mining</title>
+  <meta name="description" content="Bitcoin fell about 43% in 2026, difficulty fell for the first time ever, and hashprice ended the year near record lows. What changed for home miners — price, difficulty, hardware, pools — and what to watch in 2027.">
+  <link rel="canonical" href="https://www.faithmining.net/blog/home-mining-2026-year-in-review">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4198818748800027" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #0C0C0F; --bg-surface: #141418; --bg-elevated: #1C1C23;
+      --border: rgba(255,255,255,0.06); --border-orange: rgba(247,147,26,0.35);
+      --text: #EDEDF0; --text-secondary: #9292A0; --text-muted: #4A4A5A;
+      --orange: #F7931A; --orange-light: #FFA733; --orange-glow: rgba(247,147,26,0.10);
+      --font: 'Inter', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --radius: 10px; --radius-lg: 14px; --transition: 150ms ease;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    a { color: var(--orange); text-decoration: none; }
+    a:hover { color: var(--orange-light); }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    .prose { max-width: 720px; margin: 0 auto; }
+
+    .site-header { position: sticky; top: 0; z-index: 100; background: rgba(12,12,15,0.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .header-inner { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1rem; color: var(--text); }
+    .logo:hover { color: var(--text); }
+    .logo-mark { width: 30px; height: 30px; background: var(--orange); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #000; font-weight: 800; font-size: 0.9rem; flex-shrink: 0; }
+    .nav-link { font-size: 0.85rem; font-weight: 500; color: var(--text-secondary); transition: color var(--transition); }
+    .nav-link:hover { color: var(--text); }
+
+    .article-hero { padding: 64px 0 48px; text-align: center; position: relative; }
+    .article-hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 900px; height: 400px;
+      background: radial-gradient(ellipse at center top, rgba(247,147,26,0.15) 0%, rgba(247,147,26,0.05) 45%, transparent 70%);
+      pointer-events: none;
+    }
+    .article-eyebrow { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--orange); background: var(--orange-glow); border: 1px solid var(--border-orange); padding: 4px 14px; border-radius: 100px; margin-bottom: 20px; }
+    .article-hero h1 { font-size: clamp(1.8rem, 4.5vw, 2.8rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 20px; max-width: 780px; margin-left: auto; margin-right: auto; }
+    .article-meta { display: flex; align-items: center; justify-content: center; gap: 20px; font-size: 0.82rem; color: var(--text-muted); flex-wrap: wrap; }
+
+    .article-body { padding: 0 0 80px; }
+    .prose h2 { font-size: 1.5rem; font-weight: 700; color: var(--text); letter-spacing: -0.02em; margin: 48px 0 16px; line-height: 1.3; }
+    .prose h3 { font-size: 1.1rem; font-weight: 600; color: var(--text); margin: 32px 0 12px; }
+    .prose p { font-size: 1rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 20px; }
+    .prose p strong { color: var(--text); font-weight: 600; }
+    .prose ul, .prose ol { padding-left: 24px; margin-bottom: 20px; }
+    .prose li { font-size: 1rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 8px; }
+    .prose li strong { color: var(--text); }
+
+    .callout-box { background: var(--bg-surface); border-left: 3px solid var(--orange); border-radius: 0 var(--radius) var(--radius) 0; padding: 20px 24px; margin: 32px 0; }
+    .callout-box p { margin: 0; font-size: 0.95rem; }
+
+    .comparison-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 32px 0; }
+    .comparison-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; }
+    .comparison-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 14px; }
+    .comparison-card.pool h3 { color: #60A5FA; }
+    .comparison-card.solo h3 { color: var(--orange); }
+    .comparison-card ul { padding-left: 16px; }
+    .comparison-card li { font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 8px; line-height: 1.6; }
+
+    .ad-unit { margin: 40px 0; text-align: center; }
+    .ad-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 6px; }
+
+    .cta-box { background: var(--bg-surface); border: 1px solid var(--border-orange); border-radius: var(--radius-lg); padding: 32px; margin: 48px 0; text-align: center; }
+    .cta-box h3 { font-size: 1.15rem; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+    .cta-box p { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 20px; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--orange); color: #000 !important; font-weight: 600; font-size: 0.95rem; padding: 11px 22px; border-radius: var(--radius); transition: background var(--transition); }
+    .btn-primary:hover { background: var(--orange-light); color: #000 !important; }
+
+    .related-section { border-top: 1px solid var(--border); padding: 48px 0; }
+    .related-section h3 { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 20px; }
+    .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .related-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; transition: border-color var(--transition); }
+    .related-card:hover { border-color: var(--border-orange); }
+    .related-card h4 { font-size: 0.95rem; font-weight: 600; color: var(--text); margin-bottom: 6px; line-height: 1.4; }
+    .related-card p { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.6; }
+
+    .site-footer { border-top: 1px solid var(--border); padding: 32px 0; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .footer-copy { font-size: 0.8rem; color: var(--text-muted); }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { font-size: 0.8rem; color: var(--text-muted); transition: color var(--transition); }
+    .footer-links a:hover { color: var(--text-secondary); }
+
+    @media (max-width: 640px) {
+      .article-hero { padding: 48px 0 36px; }
+      .comparison-grid { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+
+    .prose table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 0.88rem; }
+    .prose th { text-align: left; font-weight: 600; color: var(--text); padding: 10px 12px; border-bottom: 1px solid var(--border-orange); }
+    .prose td { color: var(--text-secondary); padding: 10px 12px; border-bottom: 1px solid var(--border); line-height: 1.6; }
+    .prose td strong { color: var(--text); }
+    .prose table code { font-family: var(--font-mono); font-size: 0.82rem; color: var(--text); }
+    @media (max-width: 640px) { .prose table { font-size: 0.78rem; } .prose th, .prose td { padding: 8px 6px; } }
+  .update-note{background:var(--bg-surface);border:1px solid var(--border-orange);border-radius:var(--radius);padding:14px 20px;margin:0 0 28px;font-size:0.9rem;color:var(--text-secondary);}.update-note strong{color:var(--orange);}</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo">
+        <span class="logo-mark">F</span>
+        Faith Mining
+      </a>
+      <nav style="display:flex;gap:24px;align-items:center;">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/#blog" class="nav-link">Blog</a>
+        <a href="/about" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="article-hero">
+    <div class="container">
+      <div class="article-eyebrow">📅 Year in Review</div>
+      <h1>Home Bitcoin Mining in 2026: What Changed This Year</h1>
+      <div class="article-meta">
+        <span>✍️ Chris Johnson — Faith Mining LLC</span>
+        <span>📅 December 25, 2026</span>
+        <span>⏱ 7 min read</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="article-body">
+    <div class="container">
+      <div class="prose">
+
+        <div class="update-note"><strong>Figures updated December 25, 2026.</strong> Market examples in this guide use BTC ~$50,000, network difficulty 134.68 trillion, and hashprice ~$23.62 per PH/s per day (Luxor Hashrate Index via Simple Mining, read December 25, 2026) — re-verified at publish time. Market numbers move constantly, and the year is not quite over, so year-to-date figures are labeled with the date they were read. Electricity is priced at $0.11/kWh in this guide only as a labeled assumption — check your own bill. Worked examples are the author&#x27;s calculations from the stated figures.</div>
+        <p>If you mined at home in 2026, the year probably felt like two different years. It started with bitcoin near $87,500 and the most efficient miners ever made just starting to ship. It ends with bitcoin near $50,000, hashprice near record lows, and — for the first time in bitcoin&#x27;s history — mining difficulty lower than where the year began.</p>
+        <p>None of that makes home mining dead. It does change what a sensible home setup looks like. Here is what actually moved this year, in the order it hits your wallet: price, difficulty, hashprice, hardware, and pools. Then what to watch in 2027.</p>
+
+        <h2>The price fell about 43%, and that set everything else</h2>
+        <p>Bitcoin opened 2026 at about $87,500 and set its high for the year in the first two weeks: roughly $97,900 intraday on January 14. That was the top. By early February it was near $60,000, it spent the middle of the year in the high $50,000s to $70,000s, recovered somewhat into the fall, then fell again to an intraday low near $40,800 on December 5. On December 25 it trades around $50,000 — down roughly 43% for the year, and about 60% below the all-time high near $126,200 set in October 2025. Exact figures vary a little by exchange; the shape does not.</p>
+        <p>For a miner, price is revenue. The block subsidy is fixed at 3.125 BTC until the next halving, so when the price falls 43%, the dollar value of everything you mine falls with it, while your power bill stays exactly where it was. That squeeze is the whole story of 2026. Everything below is about how the network and the hardware responded.</p>
+
+        <h2>Difficulty did something it has never done</h2>
+        <p>Mining difficulty started 2026 at 148.26 trillion, set on December 25, 2025 and only about 5% below the all-time high of 155.97 trillion from October 29, 2025. It ends the year — as of the December 12 adjustment — at 134.68 trillion, about 9.2% lower than where it started.</p>
+        <p>That has never happened before. In every calendar year from 2010 through 2025, difficulty finished higher than it began; the weakest prior year, 2021, still gained about 30%. In 2026, of the 25 adjustments so far, 13 were cuts and 12 were increases. The deepest single cut was 11.16% on February 7. Difficulty bottomed at 124.93 trillion on June 14, climbed back to a 2026 peak of 148.36 trillion on October 29 — barely above where the year started — then fell again: down 9.13% on November 14, up 7.61% on November 27, and down 7.18% on December 12. One adjustment remains this year, at block 981,792 around December 26–27, and estimates at publish time point to another cut of roughly 5% — that is an estimate, not a result, and it moves with every block.</p>
+        <p>What that means in plain terms: machines left the network, or were switched off, faster than new ones joined. A petahash of hashrate earned about 0.000427 BTC per day on January 1 and about 0.000470 BTC per day in late December — roughly 10% more bitcoin for the same hardware and the same power. That is real relief, but it is 10% against a 43% price fall. Difficulty falling cushions a price drop; it does not cancel it.</p>
+
+        <h2>Hashprice tells the combined story</h2>
+        <p>Hashprice — dollars earned per petahash per day — is where price and difficulty meet. At the start of the year, with BTC near $87,500, hashprice worked out to roughly $37 per PH/s per day (author&#x27;s calculation from the figures above). The 2026 average through late December was about $33.49. By December it had fallen to the low $20s: December 1–25 averaged about $21.87 per PH/s per day, down about 27% from November&#x27;s $30.08 average, and December 25 itself read about $23.62 after the price bounced off the December low. Transaction fees did not rescue anyone — they were under 1% of miner revenue in late December.</p>
+        <p>Run that through a home example. Take the air-cooled Antminer S23: 318 TH/s at 11.0 J/TH, about 3,498 W at the wall.</p>
+        <ul>
+          <li>Revenue: 0.318 PH/s × $23.62 = about <strong>$7.51 per day</strong>, before pool fees.</li>
+          <li>Power: 3.498 kW × 24 hours = about 84 kWh per day. At the labeled assumption of $0.11/kWh, that is about <strong>$9.23 per day</strong>.</li>
+          <li>Net: roughly <strong>−$1.72 per day</strong> before pool fees, cooling, and the cost of the machine itself.</li>
+        </ul>
+        <p>The break-even power price for that machine at this hashprice is $23.62 ÷ (24 × 11.0), or about <strong>$0.089/kWh</strong> — again before pool fees. Even the most efficient machine shipping, the hydro-cooled S23 XP Hyd at 8.9 J/TH, breaks even around $0.11/kWh on power alone. A quiet home unit like the Avalon Q (90 TH/s, about 1,674 W) earns roughly $2.13 a day against about $4.42 of power at $0.11/kWh. Its case was never really about pool income — it is heat you were going to pay for anyway, plus a solo-mining lottery ticket — but 2026 made that distinction impossible to ignore. If your power costs more than about nine cents, a full-size miner bought to earn pool income lost money this December. That is the honest headline of the year.</p>
+
+        <h2>Hardware: efficiency crossed below 10 J/TH, and home miners split in two</h2>
+        <p>The hardware story of 2026 is genuinely good, even if the economics were not. Bitmain&#x27;s Antminer S23 family, announced in May 2025, started shipping in January 2026 — the first generation to push efficiency below 10 J/TH. The family grew during the year: at the World Digital Mining Summit in Hong Kong on August 27–28, Bitmain added the S23 XP Hyd (600 TH/s, 5,340 W, 8.9 J/TH, shipping from November 2026) and the rack-mount S23e U2H. The catch for home miners is the same as before: only the air-cooled S23 (318 TH/s, 11.0 J/TH) fits a house, and it needs 240V power and tolerance for industrial fan noise. Everything more efficient is hydro or rack gear built for facilities. Our <a href="/blog/antminer-s23-family-explained">S23 family guide</a> breaks down the variants.</p>
+        <p>Bitmain was not alone. Bitdeer announced its SEALMINER A4 line in April 2026, topped by a hydro model around 9.45 J/TH and the A4 Pro Air at 336 TH/s and 10.9 J/TH — the most efficient air-cooled machine of the year. MicroBT&#x27;s WhatsMiner M70 series, announced in December 2025, shipped through 2026 at around 12.5 J/TH for its hydro models. Canaan&#x27;s Avalon A16 XP (300 TH/s, 12.8 J/TH) was the budget air-cooled option. Two years ago the flagship efficiency number was about 13.5 J/TH. Now it is under 9. That gap decides who survives a year like this one: at December hashprice, a 13.5 J/TH machine breaks even near $0.073/kWh, while an 8.9 J/TH machine breaks even near $0.11/kWh.</p>
+        <p>At the small end, home mining split clearly into two camps. The first is quiet, purpose-built units — Canaan&#x27;s Avalon Nano 3S (6 TH/s), Avalon Mini 3 (37.5 TH/s), and Avalon Q (90 TH/s) — bought as heaters and hobby machines. The second is open-source lottery miners: the Bitaxe family moved to 3 nm chips in 2026, with the Bitaxe Naja Duo introduced in August and the Nerdaxe Gaia in September, alongside multi-chip boards like the NerdQaxe++ and NerdOctaxe Gamma. These earn pennies in a pool and everyone knows it. The point is the solo shot, and it is a real one: a Bitaxe reportedly found a block worth about $200,000 in July 2026. One block does not make the odds good — at current difficulty a single small board&#x27;s expected wait is still measured in centuries — but it does prove the ticket is not fake. Our <a href="/blog/open-source-home-miners-bitaxe-nerdqaxe">open-source home miners guide</a> covers what these boards are actually for.</p>
+
+        <h2>Pools and protocols: template control became a real option</h2>
+        <p>The quiet change of 2026 was who decides what goes into a block. Traditionally the pool builds the block template and miners just hash it, and the top three pools still produced about 62% of blocks in late 2026. Two projects spent the year chipping at that. Stratum V2, the replacement mining protocol, gained real backing in May 2026 when seven large pools — Foundry USA, AntPool, F2Pool, SpiderPool, MARA Pool, Block Inc., and DMND, together roughly 75% of global hashrate — joined the Stratum V2 Working Group. And OCEAN&#x27;s DATUM protocol, which lets miners build their own templates from their own node, passed 96% of OCEAN&#x27;s hashrate, with DATUM miners having found more than 1,625 blocks on templates they built themselves. On December 10, OCEAN joined the Stratum V2 Working Group and released a technical preview of Stratum V2 support inside DATUM Gateway, so the two approaches are starting to converge instead of compete. A hosted Stratum V2 endpoint for miners who do not run their own gateway is a tentative 2027 target.</p>
+        <p>For a home miner, none of this changes what you earn. What it changes is control and, with encrypted connections, protection against hashrate hijacking. If you run a node anyway, DATUM or a Stratum V2 pool is now a practical choice rather than an experiment — our <a href="/blog/stratum-v2-datum-home-miners">Stratum V2 and DATUM guide</a> walks through what each one needs. Solo mining stayed popular for the same reason it always is: the fees and payout mechanics differ more than the marketing suggests, which is why we compared <a href="/blog/solo-mining-pools-compared">CKPool, Mining Dutch, and 2Miners Solo</a> this month.</p>
+
+        <h2>What to watch in 2027</h2>
+        <ul>
+          <li><strong>Difficulty direction.</strong> 2026 proved hashrate can leave. If price stays low, more cuts help whoever keeps hashing; if price recovers, difficulty will chase it back up within a few adjustments. Either way, do not buy hardware assuming today&#x27;s difficulty holds.</li>
+          <li><strong>The halving clock.</strong> The next halving is expected around April 2028, cutting the subsidy from 3.125 to 1.5625 BTC. Any machine you buy in 2027 has to make sense knowing its bitcoin revenue roughly halves partway through its life, unless price or fees make up the difference.</li>
+          <li><strong>Fees.</strong> Transaction fees were under 1% of revenue in late 2026. If block space demand returns, fees are the one revenue source that can grow without a price rally.</li>
+          <li><strong>Efficiency and used prices.</strong> Sub-10 J/TH is now the flagship standard, which pushes older machines down the used market. A cheap used miner is only cheap if its J/TH survives your power price — run the break-even math before the purchase, not after.</li>
+          <li><strong>Stratum V2 in the wild.</strong> Watch whether the big pools that joined the working group actually ship job declaration, and whether OCEAN&#x27;s hosted endpoint lands. That decides whether template control reaches miners who do not run a node.</li>
+        </ul>
+
+        <h2>The bottom line</h2>
+        <p>2026 was the year home mining economics got honest. Bitcoin fell about 43%, difficulty fell about 9% — the first down year ever — and hashprice ended the year in the low $20s per PH/s per day, near record lows. At that hashprice, even the best air-cooled machine a home can run needs power under roughly nine cents per kWh to clear its power bill in a pool. The hardware got better than it has ever been, small open-source miners got a genuine 3 nm generation, and miners gained real options for building their own block templates. But the machines that make sense at home are increasingly the ones justified by heat, learning, and the solo lottery — not by pool income at residential power prices.</p>
+        <p>If you are deciding whether to buy, keep running, or switch off in 2027, start with your own numbers, not anyone&#x27;s forecast. Put your miner&#x27;s hashrate, wall draw, and actual electricity rate into the free <a href="https://tools.faithmining.net/bitcoin-miner-roi/">Faith Mining Bitcoin Miner ROI Calculator</a>, and read the <a href="/blog/hashprice-explained">hashprice guide</a> so you can re-price any machine in seconds when the numbers move — because in 2026, they moved a lot.</p>
+        <div class="ad-unit">
+          <div class="ad-label">Advertisement</div>
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-client="ca-pub-4198818748800027"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+
+        <p style="font-size:0.85rem;color:var(--text-muted);">Sources: Bitcoin price 2026 (open ~$87,500 Jan 1, high ~$97,900 Jan 14, low ~$40,800 Dec 5, ~$50,000 Dec 25, down ~43% year to date) — https://cryptonro.com/bitcoin-price-history/2026 and https://coinstats.app/news/f01471011c8e9fc103cfe57d8c5c5fa69737d0ff87c0fdc69de77c8e8818de65_Crypto-market-December-25-2026-Bitcoin-at-50300-as-96-billion-in-options-expire/ . Difficulty 2026 (148.26T Jan 1, low 124.93T Jun 14, peak 148.36T Oct 29, 134.68T since Dec 12, −9.2% year to date, first down year) — https://bscn-testing.dev/news/bitcoin-mining-difficulty-first-yearly-drop and https://firsthandbitcoin.com/blog/a-petahash-ends-2026-earning-10-percent-more-btc-than-on-1-january-first-year-on-record . Hashprice ($23.62/PH/day Dec 25, December average $21.87 vs November $30.08) — https://www.simplemining.io/hashprice (Luxor Hashrate Index). S23 family and XP Hyd (announced Aug 28, 2026, 600 TH/s, 8.9 J/TH, shipping from November 2026) — https://oneminers.com/blogs/news/antminer-s23-xp-hyd-specs-price-release-date and https://feel-mining.io/blog/antminer-s23/ . Other 2026 hardware (SEALMINER A4, WhatsMiner M70, Avalon A16 XP, Avalon home units, Bitaxe GT 801) — https://miningdisrupt.com/guides/asic-miners . Lottery miners and 3 nm boards (Naja Duo Aug 2026, Gaia Sep 2026) — https://lotterymining.eu/hardware . Bitaxe block July 2026 — https://www.abitgreedy.com/bitcoin-mining-hardware . Stratum V2 working group and DATUM (OCEAN Dec 10, 2026 announcement, &gt;96% of OCEAN hashrate, &gt;1,625 DATUM blocks, hosted endpoint tentative 2027) — https://furp.org/press/release/983 . Worked examples are the author&#x27;s calculations from the stated figures.</p>
+
+      </div>
+
+      <div class="related-section">
+        <h3>More from Faith Mining</h3>
+        <div class="related-grid">
+          <a href="/blog/hashprice-explained" class="related-card">
+            <h4>Hashprice Explained</h4>
+            <p>The one number that tells you what your miner earns — and how to price any machine in seconds.</p>
+          </a>
+          <a href="/blog/antminer-s23-family-explained" class="related-card">
+            <h4>The Antminer S23 Family, Explained</h4>
+            <p>Bitmain's flagship generation, from the 318 TH/s air model to the 1.16 PH/s rack hydro.</p>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">© <span id="year"></span> Faith Mining LLC</p>
+      <nav class="footer-links">
+        <a href="/">Home</a>
+        <a href="/#blog">Blog</a>
+        <a href="/about">About</a>
+        <a href="mailto:info@faithmining.net">Contact</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Use</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
